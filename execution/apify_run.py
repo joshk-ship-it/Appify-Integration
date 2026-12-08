@@ -14,6 +14,9 @@ Commands (the free ones first):
   export  <raw json...> --actor A --niche N --input RUN_INPUT --out PATH [--tab-by State]
                                 Clean batch (mapped columns, deduped, incomplete rows dropped, filters
                                 recorded) for: py execution/google_sheets.py push <batch.json>
+  sample  <raw json...> --actor A --niche N --input RUN_INPUT
+                                Grade a sample run (complete, off-niche, filters matched) -> PASS/FAIL. Free.
+  sample  --size-for N          How many leads to sample before a run of N (5%, min 25, max 50).
   cleanup                       Delete everything in .tmp/apify/ (lead data lives only in Sheets).
 
 Actor ids look like "pipelinelabs/leads-finder-with-emails-apollo-lusha-zoominfo" ("~" form also works).
@@ -437,16 +440,51 @@ def flag_reason(row, rules):
     return ""
 
 
-def cmd_export(a):
-    """Raw actor JSON -> one clean batch file for execution/google_sheets.py push."""
+# Title rank for --per-company: lower = more senior. Under 50 = decision maker; VPs are never one.
+# Founder/co-founder and CEO first (the user's choice, 2026-12-08), then owner, president, principal.
+TITLE_PRIORITY = [
+    (re.compile(r"\b(co[- ]?)?founder\b", re.I), 0),
+    (re.compile(r"\bceo\b|chief executive", re.I), 1),
+    (re.compile(r"\bowner\b", re.I), 2),
+    (re.compile(r"(?<!vice )\bpresident\b", re.I), 3),
+    (re.compile(r"\bprincipal\b", re.I), 4),
+    (re.compile(r"\bmedical director\b", re.I), 5),
+]
+
+
+def title_rank(title):
+    if re.search(r"\bvice president\b|\bvp\b", title or "", re.I):
+        return 99
+    return min((r for pat, r in TITLE_PRIORITY if pat.search(title or "")), default=50)
+
+
+def is_decision_maker(title):
+    return title_rank(title) < 50
+
+
+def parse_per_company(v):
+    """'decision-makers' (default) or a number (0 = no limit)."""
+    if str(v).lower() in ("decision-makers", "dm", "all-decision-makers"):
+        return "decision-makers"
+    return int(v)
+
+
+def company_key(row):
+    """Same company = same website domain (or, without one, the same company name)."""
+    d = re.sub(r"^https?://(www\.)?", "", row.get("Website", "").lower()).split("/")[0].strip()
+    return d or row.get("Company Name", "").strip().lower()
+
+
+def clean_items(a):
+    """Shared by export and sample: map, drop incomplete/duplicate rows, cap per company, flag off-niche."""
     actor = norm_actor(a.actor)
     mapping = MAPPINGS.get(actor)
     if not mapping:
         sys.exit(f"ERROR: no column mapping for {actor}. Inspect a test run's JSON and add one to MAPPINGS.")
     scraped_at = datetime.now().strftime("%Y-%m-%d %H:%M")
     rules = load_flag_rules(a.niche)
-    rows, off_niche, seen_email, seen_person = [], [], set(), set()
-    stats = {"raw": 0, "not_a_lead": 0, "incomplete": 0, "duplicate": 0}
+    kept, seen_email, seen_person = [], set(), set()
+    stats = {"raw": 0, "not_a_lead": 0, "incomplete": 0, "duplicate": 0, "extra_per_company": 0}
     for path in a.files:
         for it in json.loads(Path(path).read_text(encoding="utf-8")):
             stats["raw"] += 1
@@ -455,7 +493,7 @@ def cmd_export(a):
                 continue
             row = {col: _cell(it.get(field)) for col, field in mapping.items()}
             row["Website"] = _website(it.get(mapping["Website"]))
-            row.update({"Niche": a.niche, "Segment": a.segment or "", "Source": a.source,
+            row.update({"Niche": a.niche, "Segment": getattr(a, "segment", "") or "", "Source": a.source,
                         "Scraped At": scraped_at, "Personalization": ""})
             if any(not row[c] for c in REQUIRED):
                 stats["incomplete"] += 1
@@ -467,12 +505,39 @@ def cmd_export(a):
                 continue
             seen_email.add(email)
             seen_person.add(person)
-            reason = flag_reason(row, rules)
-            if reason:
-                off_niche.append(dict(row, **{"Flag Reason": reason}))
-            else:
-                rows.append(row)
-    filters = describe_filters(json.loads(Path(a.input).read_text(encoding="utf-8"))) if a.input else {}
+            kept.append(row)
+    cap = getattr(a, "per_company", "decision-makers")
+    by_co = {}
+    for i, row in enumerate(kept):
+        row["_dm"] = is_decision_maker(row["Job Title"])
+        by_co.setdefault(company_key(row), []).append((title_rank(row["Job Title"]), i, row))
+    if cap == "decision-makers":
+        # Every decision maker at a company stays; a company with none keeps only its best contact.
+        keep_ids = set()
+        for group in by_co.values():
+            dms = [i for rank, i, r in group if r["_dm"]]
+            keep_ids |= set(dms) if dms else {sorted(group)[0][1]}
+    elif cap > 0:
+        keep_ids = {i for group in by_co.values() for _, i, _ in sorted(group)[:cap]}
+    else:
+        keep_ids = set(range(len(kept)))
+    stats["extra_per_company"] = len(kept) - len(keep_ids)
+    kept = [r for i, r in enumerate(kept) if i in keep_ids]
+    rows, off_niche = [], []
+    for row in kept:
+        reason = flag_reason(row, rules)
+        if reason:
+            off_niche.append(dict(row, **{"Flag Reason": reason}))
+        else:
+            rows.append(row)
+    run_input = json.loads(Path(a.input).read_text(encoding="utf-8")) if a.input else {}
+    return rows, off_niche, stats, run_input, scraped_at
+
+
+def cmd_export(a):
+    """Raw actor JSON -> one clean batch file for execution/google_sheets.py push."""
+    rows, off_niche, stats, run_input, scraped_at = clean_items(a)
+    filters = describe_filters(run_input)
     batch = {
         "columns": SHEET_COLUMNS,
         "rows": rows,
@@ -482,7 +547,11 @@ def cmd_export(a):
                  "Raw Rows": stats["raw"], "Leads Delivered": len(rows), "Flagged Off-Niche": len(off_niche),
                  "Dropped Incomplete": stats["incomplete"], "Dropped Duplicates": stats["duplicate"],
                  "Dropped Not Leads": stats["not_a_lead"],
-                 "Cost (USD)": a.cost if a.cost is not None else "", "Run IDs": a.run_ids or ""},
+                 "Cost (USD)": a.cost if a.cost is not None else "", "Run IDs": a.run_ids or "",
+                 "Max Per Company": ("decision makers" if a.per_company == "decision-makers"
+                                     else a.per_company or "no limit"),
+                 "Dropped Extra Per Company": stats["extra_per_company"],
+                 "Sample Size": a.sample_size if a.sample_size is not None else ""},
     }
     out = Path(a.out).with_suffix(".json")
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -494,6 +563,81 @@ def cmd_export(a):
           + f" (from {stats['raw']} raw rows)")
     print(f"Filters recorded: {', '.join(f'{k}={v}' for k, v in filters.items() if v) or 'none (pass --input)'}")
     print(f"Next: py execution/google_sheets.py push {out.as_posix()}")
+
+
+# Sample gate: the full run goes ahead only if the sample passes all of these.
+SAMPLE_MIN_COMPLETE = 0.90     # share of raw lead rows with First Name, Last Name, Email and Website
+SAMPLE_MAX_OFF_NICHE = 0.15    # share of usable leads flagged off-niche
+SAMPLE_MIN_MATCH = 0.90        # share of usable leads whose state / size / email status match the filters
+
+
+def sample_size(n):
+    """Leads to sample before a full run of n: 5%, at least 25 and at most 50 (never more than n)."""
+    return min(n, max(25, min(50, round(n * 0.05))))
+
+
+def cmd_sample(a):
+    """Grade a sample run against the filters and the gate above. Free: reads local files only."""
+    if a.size_for is not None:
+        print(f"Sample size for {a.size_for} leads: {sample_size(a.size_for)}")
+        return
+    if not (a.files and a.actor and a.niche and a.input):
+        sys.exit("ERROR: pass the sample's raw JSON file(s), --actor, --niche and --input.")
+    rows, off_niche, stats, run_input, _ = clean_items(a)
+    leads = stats["raw"] - stats["not_a_lead"]
+    usable = rows + off_niche
+    if leads == 0:
+        sys.exit("FAIL: the sample has no lead rows (check for a 'message' row from the actor).")
+    complete = (leads - stats["incomplete"]) / leads
+    off_share = len(off_niche) / len(usable) if usable else 1.0
+
+    def share_matching(col, field, test):
+        wanted = [str(v).lower() for v in run_input.get(field) or []]
+        if not wanted or not usable:
+            return None
+        hits = sum(1 for r in usable if test(r.get(col, "").lower(), wanted))
+        return hits / len(usable)
+
+    checks = {
+        "State": share_matching("State", "companyLocationStateIncludes", lambda v, w: v in w),
+        "City": share_matching("City", "companyLocationCityIncludes", lambda v, w: v in w),
+        "Company Size": share_matching("Company Size", "companySizeIncludes",
+                                       lambda v, w: v.replace(" ", "") in [x.replace(" ", "") for x in w]),
+        "Email Status": share_matching("Email Status", "emailStatusIncludes",
+                                       lambda v, w: v in w or (v == "deliverable" and "verified" in w)),
+    }
+    print(f"Sample: {stats['raw']} raw rows, {leads} lead rows, {len(usable)} usable "
+          f"({len(rows)} in niche, {len(off_niche)} flagged off-niche)")
+    problems = []
+    print(f"  Complete (4 required fields): {complete:.0%}  (need >= {SAMPLE_MIN_COMPLETE:.0%})")
+    if complete < SAMPLE_MIN_COMPLETE:
+        problems.append("too many incomplete rows")
+    print(f"  Off-niche: {off_share:.0%}  (need <= {SAMPLE_MAX_OFF_NICHE:.0%})")
+    if off_share > SAMPLE_MAX_OFF_NICHE:
+        problems.append("too many off-niche leads")
+    for name, share in checks.items():
+        if share is None:
+            continue
+        print(f"  {name} matches filter: {share:.0%}  (need >= {SAMPLE_MIN_MATCH:.0%})")
+        if share < SAMPLE_MIN_MATCH:
+            problems.append(f"{name} often outside the filter")
+    if stats["duplicate"] or stats["extra_per_company"]:
+        print(f"  Duplicates: {stats['duplicate']}, extra contacts at the same company: {stats['extra_per_company']}")
+    titles = {}
+    for r in usable:
+        titles[r["Job Title"]] = titles.get(r["Job Title"], 0) + 1
+    print("  Top titles: " + ", ".join(f"{t} ({n})" for t, n in sorted(titles.items(), key=lambda x: -x[1])[:8]))
+    for r in off_niche[:10]:
+        print(f"  off-niche: {r['Company Name'][:40]:<40} <- {r['Flag Reason'][:80]}")
+    print("  Spot-check these 5 by hand (real niche business? owner-level title?):")
+    for r in usable[:5]:
+        print(f"    {r['First Name']} {r['Last Name']} | {r['Job Title'][:30]} | {r['Company Name'][:35]} | "
+              f"{r['Website']} | {r['City']}, {r['State']}")
+    if problems:
+        print("RESULT: FAIL - " + "; ".join(problems) + ". Fix the filters and re-sample (with approval); "
+              "do not start the full run.")
+        sys.exit(2)
+    print("RESULT: PASS - the sample matches the filters. Show it to the user before the full run.")
 
 
 def cmd_cleanup(a):
@@ -555,7 +699,21 @@ def main():
     e.add_argument("--cost", type=float, help="actual cost in USD")
     e.add_argument("--run-ids", help="Apify run id(s)")
     e.add_argument("--out", required=True, help="batch file path, e.g. .tmp/apify/batch_med_spas")
+    e.add_argument("--per-company", type=parse_per_company, default="decision-makers",
+                   help="'decision-makers' (default: every founder/CEO/owner/president/principal/medical director "
+                        "at a company; a company with none keeps its best contact) or a number (0 = no limit)")
+    e.add_argument("--sample-size", type=int, help="leads in the sample run (recorded in Scrape Info)")
     e.set_defaults(fn=cmd_export)
+
+    sp = sub.add_parser("sample", help="grade a sample run before the full run (free)")
+    sp.add_argument("files", nargs="*", help="the sample run's raw JSON file(s)")
+    sp.add_argument("--actor")
+    sp.add_argument("--niche")
+    sp.add_argument("--input", help="the sample's run input JSON")
+    sp.add_argument("--source", default="Apify")
+    sp.add_argument("--per-company", type=parse_per_company, default="decision-makers")
+    sp.add_argument("--size-for", type=int, metavar="N", help="just print the sample size for a run of N leads")
+    sp.set_defaults(fn=cmd_sample)
 
     sub.add_parser("cleanup", help="delete all local scrape files in .tmp/apify").set_defaults(fn=cmd_cleanup)
 

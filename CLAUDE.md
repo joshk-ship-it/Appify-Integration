@@ -86,8 +86,10 @@ Every file in `directives/` uses these sections:
 - Never commit secrets.
 
 ## Environment
-- OS: Windows
-- Python command: `py` (`python` and `python3` are Microsoft Store aliases here and don't run)
+- OS: Windows or macOS (the project is used on both)
+- Python command: `py` on both (Python 3.13 + `python-dotenv`)
+  - Windows: `python` and `python3` are Microsoft Store aliases and don't run.
+  - macOS: `py`, Python 3.13 and Node are in `~/.local/bin` (no Homebrew). `/usr/bin/python3` is Apple's old 3.9; don't use it.
 
 ## Summary
 You sit between intent (directives) and execution (scripts). Read instructions, make decisions, call tools, handle errors, and record what you learn. Be pragmatic. Be reliable. Self-anneal.
@@ -101,21 +103,23 @@ You sit between intent (directives) and execution (scripts). Read instructions, 
 - **Niches (only these 3, ever):** 1 Personal Training Studios · 2 Med Spas · 3 Interior Design. Pilates is dropped, and Personal Training excludes Pilates-tagged businesses.
 - **A lead =** First Name, Last Name, Email, Website (plus company, title, LinkedIn, location, size, industry). Rows missing any of the 4 are dropped.
 - **Every new session, in this order** (details in `directives/scrape_leads_apify.md`):
+  0. **Email-check reminder (always the very first thing, before anything else, including the checks below):** tell the user: "Reminder: before these leads go into any campaign, run the emails through NeverBounce, ZeroBounce or Instantly's verifier. Remove invalid emails, test catch-all emails in a small batch first, keep bounces under 2%, and re-check any list older than 90 days."
   1. Read the directive and its Learnings.
   2. Run `apify_run.py check` + `google_sheets.py status`, then tell the user the credit left and month-to-date vs 4,000.
-  3. Intake. Ask **every question every time, never pre-filled**: niche → country → state(s) → city(ies) → company size → job titles → off-niche exclusions → email status → how many → tab split. Filters stated in the user's current message count as answers; earlier runs never do. Location is never assumed.
+  3. Intake. Ask **every question every time, never pre-filled**: niche → country → state(s) → city(ies) → company size → job titles → contacts per company → off-niche exclusions → email status → how many → tab split. Filters stated in the user's current message count as answers; earlier runs never do. Location is never assumed.
   4. Show the filter table and the spend cap, then wait for "yes". **Nothing runs before this, not even a count.**
   5. Free count → pool size → "yes".
-  6. Run with `--max-charge`.
-  7. Export.
-  8. Push to the niche Sheet. Leads already in the Sheet are skipped.
-  9. Verify the Sheet.
-  10. Run `cleanup`.
-  11. Report the leads, dropped and flagged rows, cost and month-to-date.
-  12. Add Learnings if anything broke.
-- **How:** Follow `directives/scrape_leads_apify.md`, using `execution/apify_run.py`. Default actor: `pipelinelabs/leads-finder-with-emails-apollo-lusha-zoominfo`. Background: `apify_reference.md`. Brief: `project_brief.md`.
-- **Data lives only in Google Sheets:** one Sheet per niche (`Apify, Med Spas`, …) in Drive folder `Apify Leads`, pushed with `execution/google_sheets.py`. Tabs: All Leads, one per State (or chosen filter), Off-Niche (flagged by `execution/niche_rules.json`, with the reason, to learn from), Scrape Info (log of every batch's filters, counts and cost). **Each new batch goes on top, with one empty row above the older batches, and every row has Scraped At (date + time).** Never keep scrapes on disk: run `cleanup` after every push.
-- **Done when:** Run SUCCEEDED. Batch pushed to the top of the niche Sheet and verified. Dropped rows, actual cost and month-to-date reported. Within the approved cap. `.tmp/apify/` is empty.
+  6. Sample run (5%, 25–50 leads) → `sample` grades it → show PASS/FAIL → "yes". No full run without a PASS.
+  7. Full run with `--max-charge`.
+  8. Export (sample + full run, every decision maker per company by default; VPs and other staff dropped when the company has a decision maker).
+  9. Push to the niche's tabs in the `Apify Leads` Sheet. Leads already in that niche are skipped.
+  10. Verify the Sheet.
+  11. Run `cleanup`.
+  12. Report the sample result, leads, dropped and flagged rows, cost and month-to-date.
+  13. Add Learnings if anything broke.
+- **How:** Follow `directives/scrape_leads_apify.md`, using `execution/apify_run.py`. Default actor: `pipelinelabs/leads-finder-with-emails-apollo-lusha-zoominfo`. Google Maps is an option or fallback when pools run small (needs approval). Background: `apify_reference.md`. Brief: `project_brief.md`.
+- **Data lives only in Google Sheets:** one Sheet, `Apify Leads`, in Drive folder `Apify Leads`, pushed with `execution/google_sheets.py`. Tabs: one per niche, one per niche + State (or chosen filter, e.g. `Med Spas - Texas`), Off-Niche (flagged by `execution/niche_rules.json`, with the reason, to learn from), Scrape Info (log of every batch's filters, counts and cost). **Each new batch goes on top, with one empty row above the older batches, and every row has Scraped At (date + time).** Never keep scrapes on disk: run `cleanup` after every push.
+- **Done when:** Run SUCCEEDED. Batch pushed to the top of its niche's tabs and verified. Dropped rows, actual cost and month-to-date reported. Within the approved cap. `.tmp/apify/` is empty.
 - **Needs approval:** Every paid run and cap. Widening a segment. Switching actors. Schedules, webhooks or named datasets on Apify.
 - **When something goes wrong:** follow the transcripts' guidance in `apify_reference.md` (use actor filters first, check output, keep scrape/qualify stages separate), then record a Learnings entry.
 - **Never do:** Run without `--max-charge` (some actors ignore `--max-items`). Invent actor fields. Upload to Instantly/Smartlead or send outreach. Show the API token.
@@ -125,4 +129,4 @@ You sit between intent (directives) and execution (scripts). Read instructions, 
 # Part 3: SOP Index
 Format: `directives/<file>.md – what it does – uses execution/<script>.py`
 
-- `directives/scrape_leads_apify.md – finds, tests, and runs an Apify actor to build a lead list at an approved cost and pushes it to the niche Google Sheet – uses execution/apify_run.py, execution/google_sheets.py`
+- `directives/scrape_leads_apify.md – finds, tests, and runs an Apify actor to build a lead list at an approved cost and pushes it to the niche's tabs in the Google Sheet – uses execution/apify_run.py, execution/google_sheets.py`
