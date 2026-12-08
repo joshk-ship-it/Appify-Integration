@@ -1,0 +1,13 @@
+# Secrets
+.env
+credentials.json
+token.json
+
+# Intermediates (always regenerable)
+.tmp/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

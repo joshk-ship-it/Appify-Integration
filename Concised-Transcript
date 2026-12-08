@@ -1,0 +1,230 @@
+# ADDITIONAL APIFY KNOWLEDGE — AGENT REFERENCE
+
+## 13. Evaluating Actor Quality and Reliability
+
+When choosing an actor from the Apify Store, evaluate more than just its description.
+
+The tutorial recommends examining:
+
+- Monthly users.
+- Star ratings.
+- Actor creator and maintainer.
+- Pricing model.
+- Documentation.
+- Available input parameters.
+- Available output fields.
+
+The tutorial uses approximately 100 monthly users as a rough indicator when evaluating actors. This is a heuristic, not a guarantee of reliability.
+
+Prefer established, maintained actors when possible, but always test the actor before using it in production.
+
+## 14. Understanding Actor Pricing Models
+
+Actors can use different pricing structures:
+
+**Pay per result**
+- Charges based on the number of results returned.
+- Useful when processing predictable quantities of leads.
+- Makes it easier to estimate the cost per lead.
+
+**Rental pricing**
+- Charges a recurring subscription for access to an actor.
+- Useful when an actor is used regularly.
+
+**Pay per platform usage**
+- Charges according to resources consumed by the actor.
+- Costs can depend on runtime and resource consumption.
+
+Always inspect the actual pricing model before selecting an actor.
+
+Do not assume two actors performing similar tasks have similar costs.
+
+## 15. Advanced Input and Output Handling
+
+Actors support different ways of receiving inputs.
+
+The tutorial demonstrates:
+- Manual configuration through the Apify dashboard.
+- JSON input.
+- JavaScript object inputs.
+- API-based execution.
+
+When integrating Apify into n8n, JSON input is particularly relevant because it allows actor parameters to be populated dynamically.
+
+For example, search terms, locations, result limits, and URLs can be supplied dynamically rather than manually entered into the Apify dashboard.
+
+Actors may also return nested JSON structures and arrays.
+
+The agent must inspect the actual output before mapping fields into subsequent nodes.
+
+Do not assume all fields are located at the top level of the returned JSON.
+
+## 16. Actor Execution and Webhook Events
+
+Apify integrations can trigger actions based on actor execution events.
+
+The tutorial demonstrates webhook events for:
+- Actor run created.
+- Actor run succeeded.
+- Actor run failed.
+- Actor run timed out.
+- Actor run aborted.
+
+These events can be sent to an external webhook URL.
+
+This is important when designing n8n workflows.
+
+The agent should understand the difference between:
+
+**Starting an actor:** Submits the scraping job.
+
+**Waiting for completion:** Determines when the actor has finished.
+
+**Retrieving results:** Fetches the dataset produced by the completed run.
+
+A production workflow should account for unsuccessful runs, timeouts, and missing results rather than assuming every execution succeeds.
+
+## 17. Additional Actor Output and Filtering Capabilities
+
+The tutorial demonstrates that some actors provide considerably more information under their All Fields output than under their summary output.
+
+Examples include:
+
+- Nested author information.
+- Descriptions.
+- Profile information.
+- Images.
+- URLs.
+- Additional metadata.
+
+The agent should inspect all available fields before concluding that an actor cannot provide a particular piece of information.
+
+The tutorial also demonstrates using actor filters to narrow results.
+
+Examples include:
+- Search terms.
+- Geographic locations.
+- Date ranges.
+- Language.
+- Minimum or maximum result counts.
+- Specific categories.
+- Other actor-specific filters.
+
+Use the actor's available filters to reduce unnecessary data collection and downstream processing.
+
+## 18. Location and Search Configuration
+
+Some scrapers require a location parameter to return useful results.
+
+The tutorial demonstrates this with Indeed scraping: a search term alone did not produce the expected results, and adding a location was necessary.
+
+The agent should verify whether the selected actor requires:
+- Country.
+- City.
+- Geographic coordinates.
+- Search radius.
+- Location identifier.
+- Starting URL.
+
+Do not assume every actor handles location in the same way.
+
+For local business lead generation, geographic targeting should be configured before starting the actor.
+
+## 19. Custom Scrapers as a Fallback
+
+The tutorial demonstrates that Apify supports building custom actors when existing Store actors are insufficient.
+
+Consider custom development when:
+
+- No existing actor supports the required website.
+- An existing actor cannot extract the required fields.
+- A particular website requires specialized extraction logic.
+- Browser interaction is necessary rather than simple page extraction.
+- Existing actors consistently fail to provide usable results.
+
+The tutorial mentions these technologies:
+
+- JavaScript / Node.js.
+- Axios for HTTP requests.
+- Cheerio for HTML extraction.
+- Puppeteer for browser automation.
+- Playwright for browser automation.
+
+The preferred approach is to use an existing actor whenever possible and introduce custom development only when there is a clear requirement.
+
+## 20. Storage and Historical Data
+
+Apify provides three important storage types:
+
+**Datasets**
+- Structured results from actor runs.
+- Useful for retrieving scraped records.
+
+**Key-value stores**
+- Store individual values and objects.
+- Useful for retaining specific information.
+
+**Request queues**
+- Manage URLs and crawling requests.
+- Useful for workflows that need to process multiple pages or links.
+
+The agent should understand which storage type is appropriate for the task rather than treating all Apify storage as interchangeable.
+
+## 21. Cost Monitoring and Spending Protection
+
+Apify billing can include:
+
+- Actor compute units.
+- Data transfer.
+- Proxy usage.
+- Storage.
+
+The tutorial demonstrates viewing historical usage and configuring spending limits and notifications.
+
+The agent should:
+1. Estimate the expected scraping cost.
+2. Check whether the actor has additional proxy charges.
+3. Start with a small test run.
+4. Inspect actual usage.
+5. Scale only after validating the results.
+6. Consider enrichment and other external API costs separately.
+
+Never assume that a low advertised actor price represents the entire cost of the workflow.
+
+## 22. Documentation and Troubleshooting
+
+When an actor or integration behaves unexpectedly, consult its official documentation.
+
+The tutorial specifically highlights:
+- Apify documentation.
+- Apify Web Scraping Academy.
+- Actor-specific documentation.
+- API documentation.
+- Browser automation documentation.
+
+Use the documentation for the exact actor and integration being implemented.
+
+Do not invent actor input parameters, API endpoints, or output fields.
+
+---
+
+# ADDITIONAL AGENT DECISION RULES
+
+When implementing an Apify-based workflow:
+
+1. Identify the exact data required before searching for an actor.
+2. Search the Store before considering custom scraper development.
+3. Compare multiple actors when appropriate.
+4. Evaluate reliability, maintenance, documentation, and pricing.
+5. Inspect the complete output schema.
+6. Check whether the actor requires location or other mandatory inputs.
+7. Test with a small result limit.
+8. Verify that the returned data is accurate and useful for the intended task.
+9. Connect actor execution to n8n using the appropriate API or webhook method.
+10. Retrieve results using the actual dataset ID from the actor run.
+11. Handle failed runs, empty datasets, missing fields, and incomplete records.
+12. Keep scraping, enrichment, qualification, and other processing stages separate.
+13. Monitor total workflow costs.
+14. Use custom actors only when existing actors cannot meet the requirements.
+
+IMPORTANT: Scraping availability does not automatically mean a particular collection or outreach use is permitted. Check applicable website terms, privacy requirements, and relevant laws before implementing a workflow.

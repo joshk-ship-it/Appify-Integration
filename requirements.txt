@@ -1,0 +1,3 @@
+# Both scripts (execution/apify_run.py, execution/google_sheets.py) use only the Python standard library.
+# python-dotenv is optional: it loads .env (APIFY_API_TOKEN, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET).
+python-dotenv

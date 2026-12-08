@@ -1,0 +1,153 @@
+{
+  "_about": "Off-niche flag rules used by apify_run.py export. A lead matching any pattern goes to the 'Off-Niche' tab with the reason, not to All Leads. Patterns are case-insensitive regular expressions checked against the listed Sheet columns. Edit these as you learn from the Off-Niche tab (log the change in the directive's Learnings). Suggested actor-level exclusions are offered in intake and only used if the user says yes. Industry names must match the actor's list exactly (check with: py execution/apify_run.py info <actor> --find <word>).",
+  "Personal Training Studios": {
+    "flag": {
+      "Company Name": [
+        "\\bapps?\\b",
+        "app$",
+        "\\bsoftware\\b",
+        "\\bapparel\\b",
+        "\\bclothing\\b",
+        "\\btech(nologies|nology)?\\b",
+        "\\bplatform\\b",
+        "\\blabs?\\b",
+        "\\bmedia\\b",
+        "\\bmarketing\\b"
+      ],
+      "Industry": [
+        "computer software",
+        "information technology",
+        "apparel",
+        "internet",
+        "marketing"
+      ],
+      "Job Title": [
+        "vice president",
+        "\\bvp\\b"
+      ]
+    },
+    "suggested_exclusions": {
+      "companyKeywordExcludes": [
+        "app",
+        "software",
+        "apparel",
+        "saas",
+        "platform",
+        "pilates",
+        "pilates studio",
+        "reformer pilates"
+      ],
+      "personTitleExcludes": [
+        "vice president"
+      ],
+      "companyIndustryExcludes": [
+        "Computer Software",
+        "Information Technology & Services",
+        "Internet",
+        "Apparel & Fashion",
+        "Marketing & Advertising"
+      ],
+      "seniorityExcludes": [
+        "vp"
+      ]
+    }
+  },
+  "Med Spas": {
+    "flag": {
+      "Company Name": [
+        "\\bsoftware\\b",
+        "\\bapps?\\b",
+        "\\bmarketing\\b",
+        "\\bpharma",
+        "\\bsupply\\b",
+        "\\bsupplies\\b",
+        "\\bdistribut",
+        "\\bdevices?\\b",
+        "\\bacademy\\b",
+        "\\btraining\\b"
+      ],
+      "Industry": [
+        "computer software",
+        "pharmaceutical",
+        "medical devices",
+        "marketing",
+        "wholesale"
+      ],
+      "Job Title": [
+        "vice president",
+        "\\bvp\\b"
+      ]
+    },
+    "suggested_exclusions": {
+      "companyKeywordExcludes": [
+        "software",
+        "marketing agency",
+        "pharmaceutical",
+        "medical device",
+        "supplier"
+      ],
+      "personTitleExcludes": [
+        "vice president"
+      ],
+      "companyIndustryExcludes": [
+        "Computer Software",
+        "Pharmaceuticals",
+        "Medical Devices",
+        "Marketing & Advertising",
+        "Wholesale"
+      ],
+      "seniorityExcludes": [
+        "vp"
+      ]
+    }
+  },
+  "Interior Design": {
+    "flag": {
+      "Company Name": [
+        "\\bfurniture\\b",
+        "\\bmanufactur",
+        "\\blighting\\b",
+        "\\bsoftware\\b",
+        "\\bapps?\\b",
+        "\\bflooring\\b",
+        "\\bcabinet",
+        "\\bwholesale\\b",
+        "\\bsupply\\b"
+      ],
+      "Industry": [
+        "furniture",
+        "manufacturing",
+        "computer software",
+        "wholesale",
+        "retail"
+      ],
+      "Job Title": [
+        "vice president",
+        "\\bvp\\b"
+      ]
+    },
+    "suggested_exclusions": {
+      "companyKeywordExcludes": [
+        "furniture manufacturer",
+        "furniture",
+        "lighting",
+        "software",
+        "app",
+        "flooring"
+      ],
+      "personTitleExcludes": [
+        "vice president"
+      ],
+      "companyIndustryExcludes": [
+        "Furniture",
+        "Computer Software",
+        "Electrical/Electronic Manufacturing",
+        "Wholesale",
+        "Building Materials"
+      ],
+      "seniorityExcludes": [
+        "vp"
+      ]
+    }
+  }
+}

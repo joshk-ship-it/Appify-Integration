@@ -1,0 +1,847 @@
+Chapter 1: Introduction
+0:000 secondshey there this is a complete beginner's guide to appify I and many other people have made hundreds of thousands of dollars using this tool so in this video
+0:077 secondsI wanted to run through apfi from start to finish to give people a zero to1 road map to understanding and mastering the software platform over the course of the
+0:1616 secondsnext hour we are going to cover actors tasks data sets storage the apfi library all the bells and whistles on the
+0:2525 secondsdashboard how to make an account how to scrape I'll cover web hooks how to integrate app with no code tools like zappier make.com and NN I'll even cover
+Chapter 2: Why Apify?
+0:3434 secondshow to make your own appify scraper using their IDE and then we'll cover schedules storage proxies and at the very end even how to add your own custom
+0:4141 secondsactor to the appify store and start making money with it as I'm sure you guys can imagine this is going to be one of if not the most exhaustive resource
+0:4848 secondsout there on apify so if you want to become a professional using this tool and then take it and make real money with it this is the video for you stay
+0:5757 secondstuned and let's get into it so as I'm sure you guys can imagine this is going to to be a very comprehensive video as a result we are going to cover a ton of ground if you guys need to access some
+1:061 minute, 6 secondsparticular information feel free to use the chapter subheadings below click on the spot in the video that corresponds most closely to what you're looking for and have at it otherwise if you are with
+1:141 minute, 14 secondsme for the Long Haul let's get started with the beginning which is the introduction to appify all right so why appify well I think if you guys have
+1:211 minute, 21 secondswatched any sort of tool tutorial before you'll know they always start with a section like this I'm going to try and keep it as simple as humanly possible because I don't really think it's that
+1:291 minute, 29 secondsrelevant you probably already know why the hell you're using appify if you're watching a video on it but essentially appify just solves a simple problem it's
+1:351 minute, 35 secondsin the name appify API FY that first half is all about apis and apathy's whole promise is that it can help
+1:431 minute, 43 secondsconvert any resource out there in the internet into an API even if it wasn't really meant to have one think about social media platforms if you think
+1:511 minute, 51 secondsabout it what is Facebook or Instagram well it's just a giant ass database that may be a reductive way to say it but it's a giant ass database
+2:002 minuteswith a ton of data points on every person basically on planet Earth right Facebook doesn't want you to be able to call an API and get data on any person
+2:082 minutes, 8 secondson planet Earth that's kind of the whole business model apify lets you make an API anyway and get that data just
+2:162 minutes, 16 secondsthrough sort of a roundabout unconventional means which is you know scraping scraping Facebook pages um so that's kind of the use case of bavi it
+2:232 minutes, 23 secondsjust allows you to turn anything into an into an API even if the thing wasn't necessarily meant to be so I'm sure you guys can imagine that gives you a ton of Leverage if you're in like the sales
+2:302 minutes, 30 secondsmarketing growth hacking space if you're doing any sort of like business use case where you need access to a structured data source but they don't want you to
+2:382 minutes, 38 secondshave one that's a great alternative to paying a large sums especially for structured data sources especially those gatekeep ones that I was mentioning earlier some people would charge you
+2:472 minutes, 47 secondslike astronomical several thousands of dollars per month to access a resource why why do that when you can just make an apify scraper in 5 minutes for 30
+2:542 minutes, 54 secondscents a day that does it instead right so another reason is because of how easy it is to get up and running with and how much value it affords to people at
+3:023 minutes, 2 secondsdifferent levels of experience um I know how to build my own scrapers at this point my own scrapers can do basically whatever the hell I want but I find
+3:103 minutes, 10 secondsmyself returning to appify over and over and over again because it just makes my life a lot easier as opposed to me having to start from complete scratch every single time I want to do this I
+Chapter 3: Key Features Overview
+3:173 minutes, 17 secondscan just jump on appify check out their store get something that works 80 90% of the way and then either massage that data or add some additional input
+3:253 minutes, 25 secondsparameters or something and then get what I was looking for anyway the last rule reason is um the pricing is very very scalable when I say very scalable I
+3:343 minutes, 34 secondsmean you know we're at the point now where we can get several thousand records in my case I usually use appify for lead scraping purposes right because I'm selling Automation Services and so
+3:433 minutes, 43 secondson and so forth so you can get several thousand records for like a dollar it's crazy how high leverage using appify is
+3:503 minutes, 50 secondsto get data if you think about it back in the day you might have to pay somebody you know $5 to $20 an hour to go and scrape 50 records for you now you
+3:593 minutes, 59 secondscan just pay appify you know a dollar get a th000 and have them perfectly structured and basically 100% accurate every time so the purpose of this
+4:064 minutes, 6 secondstutorial is to sort of take a slightly different look at appify you know I care more about appify for the purposes of making money not necessarily for
+4:144 minutes, 14 secondsacademic purposes so these are the key features that make appify worth using for me all right so let's actually get started and dive into appify just before
+4:224 minutes, 22 secondswe do we need to understand Three core principles the first is we need to understand what an actor is then we need to understand what a task is and then finally we need to understand understand
+4:294 minutes, 29 secondswhat a data set is this tutorial is meant to be an active one so I'm actually going to go and I'm actually going to scrape real resources I don't want this just to be dry academic Theory
+4:374 minutes, 37 secondsI want to show you guys how to actually use this stuff to make money but in order to really get there faster we just need to understand these three so bear
+4:444 minutes, 44 secondswith me for a moment I'm an actor is basically just ampify branded term for a serverless program that runs in the
+4:524 minutes, 52 secondscloud because we're using appify the scraping platform um these are almost always scrapers I mean there are different terms for this a scraper
+4:594 minutes, 59 secondscrawler there's some browser automation things that like click on links and do things for you but I'm just going to bundle all of this under the term scraping because that's probably how you
+5:075 minutes, 7 secondsarrived here so that's what an actor is an actor is just a program okay a task is just one specific run of an actor
+5:135 minutes, 13 secondsit's like an instantiation of that actor it's the program running top to bottom and actually executing and delivering some output what is that output well
+5:225 minutes, 22 secondsthat output is usually stored in a data set and a data set is just a place where the data that is scraped from a resource say we're scraping Facebook it's a place
+5:305 minutes, 30 secondswhere we go we get that data from Facebook and then we put it somewhere and it's where you pull your information from later on um and the cool part about
+5:385 minutes, 38 secondsdata sets is epy lets you do this in a variety of formats you can store data as adjacent JavaScript object notation CSV comma separated value HTML you actually
+5:475 minutes, 47 secondshave a lot of freedom to design this if you create your own scraper which I'll talk about in a moment but okay that is enough of the dry academic 3 Let's
+Chapter 4: Core Principles: Actors, Tasks, and Datasets
+5:555 minutes, 55 secondsactually jump into creating an appify account then navigating the dashboard let's talk about a couple things on there let's actually just Dive Right In with a real practical example which is
+6:036 minutes, 3 secondsscraping a social media platform okay we are now on appify homepage this is what it looks like as of the time of the recording of this video may look
+6:106 minutes, 10 secondsdifferent um when you are looking at it as you see one of the very first things that we have in front of us is a bunch of different scrapers and data
+6:176 minutes, 17 secondsextractors for different platforms obviously they're doing this for marketing purposes as is their landing page they just want to show you that you can do basically whatever the hell you want with apify uh which you can so you
+6:266 minutes, 26 secondscan scrape Tik Tok Google Maps Instagram websites uh Amazon and then you can also build your own actor over here which is
+6:346 minutes, 34 secondssweet um they have as I've mentioned before a Marketplace of scrapers which are these a lot of them are extraordinarily lowc cost Andor free you
+6:426 minutes, 42 secondscan build your own and then they also have some Professional Services at the beginning of the offer where you can basically like get connected to a network of developers which is pretty
+6:496 minutes, 49 secondssweet this stuff isn't super relevant to us how do you actually like get up and running and use the platform Let Me Show You by making an account so I'm just going to click get started over here and
+6:576 minutes, 57 secondsthen I'm going to sign up with Google just going to use this email address over here I'm just going to use that to create a new
+Chapter 5: Creating an Apify Account
+7:047 minutes, 4 secondsaccount okay let's just enter our phone number let's click continue this phone number is an open phone number this is a
+7:117 minutes, 11 secondsservice that I use to manage my business number so let's jump back in here and then let's paste in the code confirm awesome I'm going to set up my own profile now I used to go by Nick Wells
+7:207 minutes, 20 secondswhich is why everything is Wells um I just thought that nobody would know how to pronounce my last name I was correct nobody does but turns out it's way
+7:277 minutes, 27 secondseasier to compete uh on Google when you don't have the same name as a famous baseball player so I went back to SAR
+7:347 minutes, 34 secondsawesome and now we're in appify we have the the store in front of us which is pretty cool now first things first I just want to walk us through a couple of
+7:427 minutes, 42 secondsthings in the top leftand corner I want to walk you through this dashboard at least just the buttons we'll actually dive into every one of these later and then after I'm done with that and after
+7:507 minutes, 50 secondsyou know like the 80% the 8020 we can actually jump into like making a scraper and doing something cool with it so
+7:577 minutes, 57 secondsfirst things first is this store the store lists every single actor currently available publicly on the platform now
+8:068 minutes, 6 secondsas you'll see a lot of these if you look at the URL say appify SL something so
+8:138 minutes, 13 secondsappify website content crawler appify SL Instagram scraper appify slf Facebook
+Chapter 6: Navigating the Dashboard
+8:208 minutes, 20 secondspost scraper right appify Cheerio scraper you'll also notice that some of these say different words Compass slgo
+8:278 minutes, 27 secondsMaps extractor Clockwork free Tik Tok scraper what does any of this mean well appify develops a number of these themselves to make it easier for people
+8:368 minutes, 36 secondsto get up and running with their program so a lot of these are actually developed by the appify platform but a bunch of these are also developed by people that
+8:438 minutes, 43 secondsare regular human beings like you or me or companies that hire developers and use them to build these sorts of flows to make money off of them later and I'll
+8:518 minutes, 51 secondscover all the economics momentarily but essentially this is compass this company is Clockworks right this company is
+8:588 minutes, 58 secondsstreamers this one is epct Tex and as you guys can imagine this is just this is just an Open Marketplace these are all uh scrapers that have been developed
+9:059 minutes, 5 secondsby other people that you can then spend a little bit of money on so you can compensate these people uh to use the good news is when you make a new app ify profile you'll see down here in the
+9:139 minutes, 13 secondsbottom leftand corner it says free usage zero out of $5 well they actually provide you a whole like every month
+9:209 minutes, 20 secondsthey give you $5 of free usage with their server meaning a lot of the time you can use these completely free $5 is
+9:279 minutes, 27 secondsa lot of money on appify and it's money to like actually go out there and do like tons of real world things um you know scrape hundreds if not thousands of
+9:369 minutes, 36 secondslistings on on one or more of these um actors so I'm not going to cover every single one of these but I just want to show you guys the magnitude available
+9:449 minutes, 44 secondsjust the sheer diversity of them um LinkedIn jobs Facebook reviews indeed Google Trends Zillow zip code Amazon Tik
+9:539 minutes, 53 secondsTok Trip Advisor Facebook Airbnb vented like you really can scrape virtually anything else and so as just a rule of
+10:0010 minutesthumb anytime that I'm starting a new scraping project before I actually go through all the rigar roll and Bs of building the scraper I will always jump
+10:0910 minutes, 9 secondson appify first just search it and then see if somebody else has done the leg work for me if so I can usually just use that and it saves me hours upon hours of
+10:1810 minutes, 18 secondsactually having to go through the rig roll of putting one together myself okay so that's that first tab here that's the store the second tab is your actor's tab
+10:2810 minutes, 28 secondsnow there are two ways to get Act actors into apify the first is you can use one of these store actors as I just mentioned and the second is you can build your own actor we're actually
+10:3610 minutes, 36 secondsgoing to be building a very simple actor using chat GPT and some basic nodejs JavaScript later on in this video but as you can see we could either browse
+10:4410 minutes, 44 secondsactors inore build our own what happens when you browse an actor in the store so I'm just going to go over here I'm just
+10:5210 minutes, 52 secondsgoing to click save I'm going to go back to our actors is you'll see this has now been populated with um the actor that I was
+11:0011 minutesjust using so Google Maps extractor is now actually in our little dashboard here the reason why they do this is it just lets you save your configuration settings and I'll talk about the
+11:0811 minutes, 8 secondsspecific configuration settings in a second so this tab is just used to list all of the actors that in your account nothing special next up is your development tab
+11:1611 minutes, 16 secondsthis allows you to see the actors that you are creating so you can actually create an actor they'll guide you through a big list different programming
+11:2411 minutes, 24 secondslanguages um libraries and approaches uh I'll show you guys what to do with this momentarily but you just give this a click and then work your way through and
+11:3111 minutes, 31 secondsthen you'll have some stored actors um in this tab then you have some saved tasks essentially as I mentioned a tasks
+11:3811 minutes, 38 secondsis a specific instantiation or specific run of an actor and so what you can do is you actually save all of the configuration details of a specific run
+11:4711 minutes, 47 secondsto this tab and then you can just fire them off one by one anytime that you want you then have a list of runs every time you run this is sort of like your
+11:5511 minutes, 55 secondslog here you'll see their outputs you'll be able to click on specific ones and then then finally you have an Integrations tab the Integrations tab is pretty sweet you can basically take
+12:0312 minutes, 3 secondsactors and then you can connect them with other services in order to automate things you can put things on a schedule you can set it so that every time this
+12:1112 minutes, 11 secondsthing finishes you get a slack notification there's really almost an infinite number a different things that you can do with this then we have a schedules tab this just allows you to
+12:1912 minutes, 19 secondsschedule and run actors at specific times so you can create schedules for daily minute hour weekly monthly or even
+12:2712 minutes, 27 secondsyearly you can set specific configs here where you want to do it on specific days last days you want to do it Monday Tuesday and Thursday there's a variety
+12:3612 minutes, 36 secondsof um I want to say granularity here with which you can use to schedule things then you have storage which has data sets key value storage and request
+12:4512 minutes, 45 secondscues a data set is just that simple um store that I mentioned earlier where we have Json Json L CSV excl HTML you have
+12:5312 minutes, 53 secondsall these formats basically that epifi will come up with and allow you to build things in then you have some key value stores this is basically you can think
+13:0113 minutes, 1 secondof it as um I don't know like a like a nosql database essentially just a big list of key value items then you also
+13:0913 minutes, 9 secondshave a request cue this is specifically used in appify um web crawling feature where basically when you run one of the
+13:1613 minutes, 16 secondsactors or a variety of actors they'll scrape all the links available on the page and then you can just add them to a big request queue and then it'll call
+13:2313 minutes, 23 secondsthis request CU constantly to figure out what that next link is to access so more on all of this detail later I just wanted to give you guys a top level
+Chapter 7: Understanding Proxies
+13:3113 minutes, 31 secondsoverview of what all these freaking Tabs are on the left hand side because personally when I start a new program or a new platform I always just like not to feel super overwhelmed I always like to
+13:3913 minutes, 39 secondsbe able to like look at something and be like okayy I think I know what that does next is proxy if you're unfamiliar with proxy essentially what this is is just a
+13:4613 minutes, 46 secondsway to mask where the request is coming from as I'm sure you guys can imagine because appify does a lot of things that aren't necessarily um Allowed by the
+13:5413 minutes, 54 secondsterms of service of the platforms that we are requesting a lot of the time these plat forms have it's sort of like a cat and mouse game between the platform and
+14:0114 minutes, 1 secondappify or scraping Tools in general to try and figure out well where is this request coming from is this request a legitimate user of our service or is just somebody trying to scrape us what
+14:1014 minutes, 10 secondsproxies allow you to do is they basically allow you to mask or hide your request pretend that it's coming from some different place or resource in our case a different IP address or different
+14:1814 minutes, 18 secondshome or a different mobile phone and then as a result you know we can access the data a lot easier then you have a settings tab here um this is just pretty
+14:2714 minutes, 27 secondsself-explanatory you can change your email username you can add a little profile here add a bunch of your programming stuff like your GitHub homepage um you can change the theme I'm
+14:3514 minutes, 35 secondsa big fan of the Dark theme personally hell yeah uh two Factor authentication session stuff you have access to your API tokens over here in API and
+14:4314 minutes, 43 secondsIntegrations this is easily one of the simplest ways to connect to a service that I personally found I mean I use make.com and an A10 and zap here and all
+14:5214 minutes, 52 secondsyou need to do in order to like send a request to appify is just click on the appify modu and just paste in this token so it's really easy organizations you
+14:5814 minutes, 58 secondscan can actually join a bigger company here um just as a user and then you can set your notification and privacy settings over here the last thing that
+15:0715 minutes, 7 secondsI'll touch on is just this billing tab now appify bills in four different ways it bills you based off of actor compute units which is the amount of like
+15:1615 minutes, 16 secondscompute the amount of CPU or or or runtime basically on the serverless
+15:2315 minutes, 23 secondscloud program that you are instantiating you have data transfer which is data sent to and from appify you have proxy
+15:3215 minutes, 32 secondsso proxies are build through appify if you use their appify proxy tool which I recommend for Simplicity so they'll charge you based off that then you have
+15:3915 minutes, 39 secondsstorage you can see that they store uh they charge you based off of your data sets your key value stores and your request cues so this is sort of how
+15:4715 minutes, 47 secondseverything is managed price-wise under the hood but as you can see our free usage is currently $0 out of $5 meaning we have five whole bucks of free usage
+15:5615 minutes, 56 secondsum which is pretty great the $5 is usually more than enough to do whatever you want to do with this now we also have access to historical usage dashboards you can actually see on a
+16:0416 minutes, 4 secondsdaily basis where all of the dollars that you are spending on this platform are coming from which I really appreciate a subscription tab that allows you to obviously sign up to a
+Chapter 8: Billing and Pricing Overview
+16:1316 minutes, 13 secondsvariety of different packages right free starter scale business Enterprise um some information about pricing uh some actors are priced at
+16:2116 minutes, 21 secondsdifferent uh dollars per compute unit I believe you also have proxy costs all these things change over time and so this is just a way to see see them at
+16:2916 minutes, 29 secondsany given point invoices and then you can also set some limits so that you know you don't go over spending $10 a month or something or uh you know have
+16:3616 minutes, 36 secondsappify notify you if you're approaching your limit all right so I think now by this point you guys probably know everything you need to know in order to
+16:4416 minutes, 44 secondsmake appify at least makes sense to you from bird ey view let's actually go through now and let's run an actual
+16:5116 minutes, 51 secondsscraper let's get real data from a social media platform let's just let's just take a look at how all this stuff works let's actually run through a
+16:5816 minutes, 58 secondspractically use case an example of using appify to do something for business all right so let's actually build out a real scraping application what I'm going to
+17:0517 minutes, 5 secondsdo in this case is I'm just at the store here I just clicked view all I'm just going to find something that I could use I think in my case let's just start with Instagram because this is built by
+17:1417 minutes, 14 secondsappify it's probably the most supported and is very simple per unit based pricing which I think everybody here will appreciate so in order to use this when
+17:2117 minutes, 21 secondsI click on it you'll see there's some additional information first of all we have the title then we have the rate now not all actors are paid in the same way
+17:2917 minutes, 29 secondsthis one is a specific type of payment plan called pay per result as you see here it says $2.30 per 1,000 results that means basically every result that
+17:3717 minutes, 37 secondscomes in is going to be I don't think my math is super good but it's going to be what two cents I think 2.3 cents or
+17:4517 minutes, 45 secondssomething like that I think 2.3 cents yeah no it won't be 2.3 cents it'll be0 23 cents I think um the idea there being
+17:5517 minutes, 55 secondsthat uh I'm so bad at this I'm actually going to run the numbers okay it's 0.0023 cents so it is0 23 cents as I
+18:0318 minutes, 3 secondsmentioned 023 so it is 023 cents as I mentioned so you can tell I clearly need my coffee um any who uh what that means
+18:1118 minutes, 11 secondsis every result that you get you'll have to pay 23 cents on uh which I consider very fair and reasonable pricing you're getting a th000 results pay two bucks
+18:1918 minutes, 19 secondsfor that's pretty sweet considering that a single result can do great things for it right even one result can make you thousands of dollars if you're doing
+18:2618 minutes, 26 secondsthis for some sales reason U but anyway so you get the pricing up here you get the number of monthly users here you get the number of stars and then you get the person that it's crafted by and
+18:3418 minutes, 34 secondsmaintained by I usually look for things that have more than maybe a 100 or so monthly users if you have fewer than 100 monthly users a lot of the time it's just like a new scraper that was
+18:4218 minutes, 42 secondsdeveloped by somebody that's just getting started in this space and uh it's a little a little bit less reliable a little bit less trustworthy regardless let's actually go through how to how to
+Chapter 9: Running Your First Scraper
+18:5018 minutes, 50 secondsuse this stuff the first thing you'll see on the left hand side is this big input tab so you'll see here we have um a manual modee and adjacent mode
+18:5918 minutes, 59 secondsso I'm going to use manual just for the purposes of this demonstration but I want you to know that you could also just like feed in Json or JavaScript objects directly into appify as input
+19:0819 minutes, 8 secondsfor any one of these scrapers and it'll work that's actually how you communicate with them through API which I'll share to you later as well so you can see here right this Instagram URLs you want to
+19:1719 minutes, 17 secondsscrape this is actually just this element here direct URLs and it's an array of URL objects actually just URLs
+19:2519 minutes, 25 secondsum in strings so you just list a bunch of Instagram URLs here in this tab and then it will go it'll scrape a bunch of
+19:3319 minutes, 33 secondsinformation from that for you you then have a few additional settings what do you want to scrape from each page do you want to scrape posts comments details or
+19:4119 minutes, 41 secondsprofile post hashtag replace profile mentions profile Reals in my case I'm just going to stick with posts what are the max number of results per URL 200
+19:5019 minutes, 50 secondslet's just do 10 for the purposes demonstration then you also have a little filter here that allows you to go newer than so you can select only things
+19:5719 minutes, 57 secondsthat are newer than I don't know 2024 d uh 03-10 or something like that let's do
+20:0720 minutes, 7 seconds2023 03 and then let's do 10 so now we're only going to be scraping results that are newer than March 10th 2023 from
+20:1620 minutes, 16 secondsthis humans of New York Instagram page the purpose of this demonstration let's actually jump in here and let's just see when sort of posts we have most of these
+20:2420 minutes, 24 secondslook to be photos which are quite nice and yeah looks like we have a bunch that are going to be before or after rather December or March the 10th 2023 so we
+20:3220 minutes, 32 secondsshould have access to a lot of these as you can see we're going to have some photos here we're going to have obviously like a big caption we're going to have some additional um things like
+20:4020 minutes, 40 secondscomments posts and so on and so forth so let's actually pump this in and let's see what sort of data we get in order to do so just click save and start down
+20:4820 minutes, 48 secondshere this will now run the actor and what's happening when we do this and this isn't going to happen instantly because we're actually literally spinning up a server and sending it but
+20:5720 minutes, 57 secondsthis is going to be scraping that resource that we called it's then going to be using whatever the logic or the programming uh whatever the code in that
+21:0521 minutes, 5 secondsspecific scraper is for or or or was built for it'll be using that to extract data and then it will add that data to a
+21:1321 minutes, 13 secondsdata set that apfi just created for us that is now linked to this actor as well and as a result we now have a link or a
+21:2021 minutes, 20 secondslist I should say of various posts here with all of these columns so what I'm going to do just so we could see everything so I'm just
+21:2921 minutes, 29 secondsgoing to go over to Jason here although you can also view in tabular but I'm just going to jump it into Jason and then show you guys the data that we just
+21:3621 minutes, 36 secondsreceived from Instagram keep mind that Instagram does not have an API that allows you to do this stuff right we just created our own API essentially so
+21:4521 minutes, 45 secondsthis first one is you know we have an ID of the Instagram post we have the video type we have the short code we have a caption I kind of miss mail attention
+21:5321 minutes, 53 secondsinteresting hashtags mentions we have a URL like an actual link to the Post if I just copy this and then paste this in here you'll see that you actually have
+22:0222 minutes, 2 secondsthe whole video this looks to be one of the more recent ones you see that there's a comment we actually have access to the first
+22:1022 minutes, 10 secondscomment on the post then we have a big array with a list of other comments I mean I think you guys are already starting to appreciate but we could do a ton with this data like you could
+22:1822 minutes, 18 secondstheoretically and this is just literally off the top of my head you could scrape pages that have above a certain number of followers so find a big list of uh
+22:2722 minutes, 27 secondspages that I've overun a million followers or something and then get all of their data scrape the most I don't know five most recent posts get like uh
+Chapter 10: Scraping Instagram
+22:3622 minutes, 36 secondsthe caption get the photo maybe feed the photo through AI get a couple of the comments and stuff like that and just use that to recreate the same sort of
+22:4522 minutes, 45 secondscontent and then repurpose it and use it to grow your own Instagram Channel this is something a lot of people do right now manually there are whole teams that
+22:5322 minutes, 53 secondsare just tasked with scrolling through famous people on Instagram or Tik Tok or various social media platforms and using them as idea Farms you can just do this
+23:0023 minutescompletely autonomously now through appify you can also scrape posts from people um you can scrape comments from people you could look for comments that
+23:0823 minutes, 8 secondssay certain things and then respond to people send them DMS or something like that work through other automations and platforms I think you guys can
+23:1623 minutes, 16 secondsappreciate just how unlimited the options are here and we received quite a ton of data for something that really just took
+23:2323 minutes, 23 secondslike 2 seconds as you can see we got 10 results the price was 2.3 cents so 2 3 cents time 10 not bad if I do say so
+23:3223 minutes, 32 secondsmyself okay so that's the Instagram scraper and I'm going to show you guys how to use these to actually go out there and then do cool stuff with it so I'm going to show you how to connect
+23:4023 minutes, 40 secondsthis to like uh no code platform like make.com to run one of those AI flows that I talked about show you guys how to use web hooks to pump this into anything
+23:4823 minutes, 48 secondsyou want whether it's na1 or power automate or whatnot but before then let me just run through a couple of other ones and let's just see if we can get
+23:5623 minutes, 56 secondssome more interesting data so now maybe instead of trying to scrape Instagram what I'm trying to do is I'm trying to scrape uh Twitter instead as you see
+24:0424 minutes, 4 secondshere we have this tweet scraper V2 pay per result X Twitter scraper and then you can see we have 40 cents per th tweets instead of being $230 cents per
+24:1224 minutes, 12 secondsth records we're now only spending 40 cents which is pretty sweet and what I want to do is I just want to read through this thing top to bottom it
+24:2124 minutes, 21 secondslooks like what we're doing is we are adding Search terms here so jumping over to Twitter
+24:3124 minutes, 31 secondswe are adding whatever search term that we want so let's say
+24:4124 minutes, 41 secondsAutomation and then we're getting all of the posts that show up for automation from that we're also going to
+24:4724 minutes, 47 secondsget a ton of data on each post we're going to receive I imagine probably like the post text itself the person that like made it um you know probably some
+24:5624 minutes, 56 secondscomments stuff like that and we'll be able to do some cool stuff with it so it looks like all these fields are optional looks like you can do one or the other you could scrape URLs so we could just
+25:0425 minutes, 4 secondsfeed in a direct URL we could feed in a search term like automation that's probably what I'm going to do for Simplicity you could also feed in Twitter handles if you wanted to so
+25:1225 minutes, 12 secondsmaybe scrape all the posts from Elon Musk or Taylor Swift then even you have the ability to pass in conversation IDs so the only thing I want here is I'm
+25:2125 minutes, 21 secondsonly going to want um automation just for the purpose of this demonstration but I think you guys can see you know you have a lot of latitude here here if
+25:2825 minutes, 28 secondsyou wanted to like try and repurpose Elon musk's tweets or something or have some sort of like Twitter um Watcher or
+25:3525 minutes, 35 secondssomething that takes uh you know Elon musk's tweets every five minutes and then tries and and and does something cool with them you absolutely could you
+25:4325 minutes, 43 secondscan do the same thing for a variety of different approaches start URLs Search terms Twitter handles conversation IDs and so on WE for a maximum number of
+25:5125 minutes, 51 secondsitems on output I don't actually want to pay 40 cents so why don't we just do 10 again and then what we're going to do is we're going to sort this by
+25:5925 minutes, 59 secondslatest then we have access to a variety of other filters so we could filter tweets by their language we can only make verified users popup only Twitter
+26:0726 minutes, 7 secondsblue only image video or quotes maybe you wanted to run something that extracted images and then edited those images slightly maybe reverse them and
+26:1626 minutes, 16 secondsthen uploaded them to some other Service uh maybe you wanted to only do quotes so that you could extract the text and then try and repurpose that text for some
+26:2526 minutes, 25 secondsother purpose um you can also do what looks like a query wizard which is their Advanced um sort of uh tweet finder tool
+26:3426 minutes, 34 secondswhere you can filter by author reply to mentioning Geo tags near and so on and so forth so they just filled all the stuff in just so we could see what this
+26:4226 minutes, 42 secondslooks like but I'm just going to exit out of all this because I don't want to constrain our search with any unnecessary
+26:4926 minutes, 49 secondsfilters then finally we have some Advanced options and this is what I was talking about earlier where you can get 80% of the way there just using a pre-built scraper and then just
+26:5726 minutes, 57 secondsmodifying a little bit in code we're not going to do any advanced options here what you can do is you could take the output object and then you could map it you could do something different with it
+27:0627 minutes, 6 secondsyou could add strings you could filter things if you know a little bit of JavaScript or node those skills go a long long way there are variety of um
+27:1527 minutes, 15 secondspieces of documentation that sort of teach you how to do this so I'm not going to dive into that aspect on my own but at the end of this video I'm going to cover some places that you can go to
+27:2327 minutes, 23 secondslearn more about how to do things like write little code Snippets using node and so on and so forth to do stuff like that okay great now that we have all of
+27:3227 minutes, 32 secondsour settings let's actually pump this up to 20 I'm happy to spend I don't know 4 cents on this however little it is and let's see what sort of data that we get
+27:4027 minutes, 40 secondsas you can imagine what's happening well bottom leftand corner you'll see this memory tab just shot up from 0 to 256 megabytes the reason why is because we actually just spun up a server a 256
+27:4927 minutes, 49 secondsmegabyte of memory server that actually went through Twitter and then scraped you know all of those posts um again we didn't need to know how to build a scraper we didn't need to know any of
+27:5727 minutes, 57 secondsthat stuff all we needed to do was set this up with a search term Automation and it handled all of the BS for us and
+Chapter 11: Scraping Twitter
+28:0528 minutes, 5 secondsit did so for 04 cents in total now one thing that always confused me when I started with abifi was this output tab
+28:1328 minutes, 13 secondsyou'll see here there's summary data check storage tab for all fields and then there's all Fields one thing that I always used to confuse was I used to think that all the fields that I'm
+28:2128 minutes, 21 secondsseeing here were all the fields that I got but in reality if we click all Fields you'll see there's actually way more data here we basically doubled the amount amount of data that we managed to
+28:2928 minutes, 29 secondsget from this and included a bunch of additional columns so for instance we have um 29 Fields buried under author so
+28:3828 minutes, 38 secondswe have type user username we have URL Twitter URL ID name is verified profile picture if I just check this profile
+28:4728 minutes, 47 secondspick really quickly let me show you guys that you can actually do basically anything with this granted this is a very small profile picture but it looks
+28:5428 minutes, 54 secondslike two stickmen one walking up this little pillar that say GC you have descriptions you could use this to copy profiles you could use this to
+29:0329 minutes, 3 secondsrun some competitor analysis in a space I mean like the ideas are are virtually Limitless it looks like buried under a card you have a full photo images which
+29:1129 minutes, 11 secondsis pretty sweet you have various entities and so on and so on and so forth this is pretty cool right um you know because you have access to the
+29:1929 minutes, 19 secondslinks to you can run some sort of QA thing where actually jump back in make sure it works looks like this was some hiring post for a company called gcmc that was hiring for a cyber security
+29:2729 minutes, 27 secondsautomation engineer speaking of hiring you can totally run campaigns that like just look for the term hiring and then get all of the posts find uh you know
+29:3729 minutes, 37 secondsadd them to a big spreadsheet then maybe you or somebody else just goes through that spreadsheet once a day clicks the links and then submits a CV so very very
+29:4629 minutes, 46 secondsmany creative ways to get up and running with appify and I think the purpose of me doing this brainstorming live is just to show you guys how many possibilities there are how many ways you can augment
+29:5529 minutes, 55 secondsyour own workflow with the results of an automation like this let's see if we could scrape something else so we just scraped Instagram and
+30:0230 minutes, 2 secondsthen we scraped Twitter why don't we try scraping Google Maps let's say we're looking for I don't know we're running some campaign and we
+30:1030 minutes, 10 secondswant to send a bunch of people emails uh specifically we're running a campaign to sell some project management system for restaurants maybe some order management
+30:1730 minutes, 17 secondssystem well the search term we're going to supply here for Google Maps extractor is restaurant we're then going to look for all restaurants within relatively
+30:2630 minutes, 26 secondspopulated place New York us say let's say we only want to search for 10 places per search term or URL cuz I don't want to bump that usage up too high it's
+30:3330 minutes, 33 secondsalready a two whole cents the variety of filters I can do here and I'm not going to cover the filters because um I think as you guys are probably appreciating
+30:4130 minutes, 41 secondsbasically every scraper has different filters because you as a developer get to choose what you want to add but I'm just going to click save and start let's
+30:4930 minutes, 49 secondsjust see what pops up here in the bottom left hand corner you guys just take a peek here you'll see that we are now spinning up a server as opposed to 256
+30:5730 minutes, 57 secondsmegabytes the servers Now 1 Gigabyte the reason why some servers are bigger and other servers are smaller um or the reason why they have more or less memory
+31:0531 minutes, 5 secondsis just because some platforms have stricter scraping controls and so in order to scrape a resource you need to do a little bit more work you need to have a little bit more running under the
+Chapter 12: Scraping Google Maps
+31:1231 minutes, 12 secondshood anyway it took us something like 18 seconds from start to finish to get all of this data and let's uh let's take a look at what we actually have first
+31:2131 minutes, 21 secondsthing we have is we have the image URL of the restaurant that looks pretty tasty looks to me like some Diner or something we have the total score we
+31:2931 minutes, 29 secondshave the reviews count we have the street address the city we have the state country code um we even have the website for all restaurants with
+31:3631 minutes, 36 secondswebsites we have the phone number we have the category name we have URL and so on and so forth and keep in mind that I'm just using the overview field here
+31:4431 minutes, 44 secondsright there's more there's all fields and as you can see we now have substantially more data on this so what could you do with this you could just very quickly and easily write up a
+31:5331 minutes, 53 secondslittle program or in no code do some dragging and dropping of modules and find only places that have a review score let's say under four and then
+32:0132 minutes, 1 secondmaybe you pump them into some cold call campaign and you call them and say Hey you know I noticed your reviews are under four I wanted to solve that for you with my special thing or maybe you
+32:1032 minutes, 10 secondslook for restaurants that have above a certain number of reviews or something use that as your filter to say well this is probably a pretty big restaurant they probably have a fair amount of money if
+32:1832 minutes, 18 secondsthey have that many reviews um let's see if we could go to their website and then get their email address get their phone number a lot of the time you are going to have their phone number but lot of
+32:2632 minutes, 26 secondsthe time this is just like the main restaurant phone number if you want to contact let's say the general manager or something you need to go a little bit deeper but I'll show you guys how to do
+32:3432 minutes, 34 secondsall that U momentarily using this data source because this is one of my most commonly used data source to find phone numbers and email addresses of small to
+32:4132 minutes, 41 secondsmediumsized businesses and I want you guys to appreciate just how valuable appify can be for that purpose okay great so we did Google Maps
+32:4932 minutes, 49 secondsInstagram we did Twitter but there's a variety of other things that you can do here as well let's do one
+32:5632 minutes, 56 secondsmore let's see Facebook ad Library scraper Google search result scraper Tik Tok video Tik Tok scraper
+33:0633 minutes, 6 secondsH so many options Facebook ads booking.com indeed I like the indeed scraper just on that same note of us
+33:1533 minutes, 15 secondslooking for jobs you can look for positions let's say automation or actually let's just type in um I like
+33:2233 minutes, 22 secondsautomation we'll do Automation in the United States specifically why don't we do Austin and then we'll just return 10 as
+33:3133 minutes, 31 secondsyou can see this is five bucks per thousand results so we should be this should cost us another five cents or so I believe um we can follow redirects for
+33:3933 minutes, 39 secondsapply link this is interesting it looks like the scraper actually has the ability to follow any redirects to find the link to apply directly to the job so if you were a smart enterprising
+33:4733 minutes, 47 secondsindividual looking for work and you had you know couple of minutes available and $5 fre ampify usage you could totally search for
+33:5633 minutes, 56 secondsjobs in automation and apply to them in basically an automated way okay so let's click save and start and let's just see what happens see what sort of data comes
+34:0434 minutes, 4 secondsout the other side as you guys can see this particular scraper has a memory of 4 gbt why well because this one probably needs substantially more resources in
+34:1334 minutes, 13 secondsorder to you know start and finish um a lot of the time when you scrape these resources that really aren't meant to be scraped like indeed like Facebook like
+34:2134 minutes, 21 secondsGoogle they have very strict controls and protections in place that prevents you from actually going that extra mile and the only way to get around them is
+34:2934 minutes, 29 secondsby spinning up you know a server with much larger memory doing a lot more essentially um and that's basically what's going on here that's why this is
+Chapter 13: Exploring Additional Scrapers
+34:3634 minutes, 36 seconds4 gigabytes whereas the other one was 1 gab and the one before that was only 256 megabytes okay great you'll see that our
+34:4434 minutes, 44 secondsfree usage just jumped up to nine whole cents whoop be let's look at some of the data that we got from this job scraper the first thing that we see is
+34:5234 minutes, 52 secondsthe position name then we see the salary we see the job type company rating number of reviews even see a URL we get
+35:0035 minutescompany info here if I go to all Fields you see we get substantially more we actually get descriptions wow so much you could do with that you could pump that into
+35:0835 minutes, 8 secondsartificial intelligence you could use that artificial intelligence to write up or customize your CV based on these descriptions that sounds like a pretty
+35:1635 minutes, 16 secondsfun thing let's actually do that as an example different job types full-time contracts on and so forth position names locations obviously all of them are in
+35:2435 minutes, 24 secondsAustin because those the parameters that we set posting name posting date rating reviews salary scrape at search inut in
+35:3035 minutes, 30 secondsurl so I'm not going to make this the whole focus of the video obviously I don't want you guys have to necessarily just run through every single one of
+35:3935 minutes, 39 secondsthese that would take me probably several hundred if not a thousand hours um but I want you I wanted you guys just appreciate the diversity of scrapers available and the various things that
+35:4735 minutes, 47 secondsyou could do with them on appify all right now you know everything about appify that you need to know in order to actually get out there and make real money with it so that's what I want to
+35:5535 minutes, 55 secondscover next what do you do with this data how do you take this data and then use it for some actual business capable purpose so what I'm going to do is I'm
+36:0336 minutes, 3 secondsgoing to be walking you through a couple of quick and easy ways to connect appify with a few thirdparty applications I'm going to show you how to connect it specifically to one called make.com very
+36:1236 minutes, 12 secondssimple no code Builder that I use a lot I'm also going to show you how to get the outputs as a web hook which technically allows you to take that data and then put it anywhere on any platform
+36:2136 minutes, 21 secondsany server any script that you're running and so on and so forth for the purpose of demonstration I'm going to be using two simple examples one is our
+36:2936 minutes, 29 secondsrestaurant example from earlier so we got a bunch of restaurant data in New York right I'm going to pretend that we're actually running a campaign where we're cold emailing restaurants with
+36:3836 minutes, 38 secondssome copy right with with some Pitch we I don't know just made this new cool order management software we're just trying to get it out to as many
+36:4536 minutes, 45 secondsrestaurants as possible we show you how to use appify to scrape that data and then use the various fields that are returned to enrich the website to get an
+36:5336 minutes, 53 secondsemail address and once you have the email address I'm going to show you how you can use AI along with those app IFI data fields to customize the cold email and then
+37:0137 minutes, 1 secondactually draft one in your email inbox the second is going to be um based off the indeed data that we got with the job listings we're just going to pretend
+37:0937 minutes, 9 secondsthat you are looking for a job right now and you want to build a system to help you so this automated system will scrape jobs using appify if the job has a
+37:1837 minutes, 18 secondsdescription like a detailed write up of what the job is looking for we're going to feed that into Ai and have it customize a resume template for us then create a Google doc and then ultimately
+37:2637 minutes, 26 secondscue that email up as well um I bring these up to you not because I think that these are the most perfect examples of the coolest and highest Roi systems I
+37:3337 minutes, 33 secondsbuilt thousands of way cooler systems in well hundreds of way cooler systems in this probably at this point feel free to check my channel if you want examples um
+37:4037 minutes, 40 secondsbut just to show you guys using the actual examples like using the actual runs of the data that I just showed you a moment ago how many cool things you
+37:4837 minutes, 48 secondscan do I came up with these in five minutes if you spend a lot of more time and energy on this you'll probably be able to come up with substantially cooler use cases and ultimately do
+37:5737 minutes, 57 secondsthings that make a ton of money okay so let's start with our very first example which is to get a restaurant check to see if the website exists if it does
+Chapter 14: Connecting Apify to Third-Party Tools
+38:0438 minutes, 4 secondsenrich it um AKA get the email address if you're familiar with the par Lance a customize the gold email and draft the gold email so I'm going to head back
+38:1238 minutes, 12 secondsover here and then what I'm looking for is our Google Maps extractor right we're looking for restaurants in New York and instead of you know what 10 or something
+38:2138 minutes, 21 secondsI'm going to search 100 I'm going to click save and start now what I'm going to do is I'm going to go to my no code tool it's called
+38:2838 minutes, 28 secondsand I've actually already built this out just a second ago um the second time I'm recording it unfortunately my first recording did not include any
+38:3638 minutes, 36 secondsaudio and then what I'm going to do is and I realized that I'm actually going to board this because I don't want to run it yet um what I'm going to do is I'm going to show you how to take appify
+38:4538 minutes, 45 secondsand then connect it with make.com which is a third party no code tool one that I use very often I teach people how to use so go appify restaurant um C email
+38:5438 minutes, 54 secondssystem and the very first thing we have to do is click on this purple PL plus button like in order to get here you need to go to let me just show you guys
+39:0139 minutes, 1 secondfor the purposes of illustration you just log in to make.com and click create a new scenario up here and then you'll
+39:0839 minutes, 8 secondsbe tasked with this uh very intimidating purple button just type in appify here what you're looking for is watch actor runs give that a click what you need to
+39:1739 minutes, 17 secondsdo is you'll need to create a connection so I'm just going to go restaurant example under web hook name then for connection I'll click add and I'm just
+39:2439 minutes, 24 secondsgoing to enter my email address here and then have API token because remember back when we went inside of appify
+39:3239 minutes, 32 secondssettings then API and Integrations we saw this personal API token section well all I need to do is copy this then head
+39:3939 minutes, 39 secondsback over to the scenario in question which is this one paste that in and click save from here this will now be
+Chapter 15: Example: Restaurant Campaign Automation
+39:4839 minutes, 48 secondsconnected to our account so appify and make.com this third party code platform these are literally now connected together you can shuttle data to and
+39:5539 minutes, 55 secondsfrom them in one piece of data that we've gotten is we've gotten a list of actors that have been used on the account so Google Maps extractor indeed
+40:0340 minutes, 3 secondsscraper Instagram scraper tweet scraper what we want is Google Maps extractor so I'm going to click save here then I'm
+40:1040 minutes, 10 secondsclick okay and now what I'm going to do is I will go back to my actor Google Maps extractor here now I'm going to
+40:1740 minutes, 17 secondsclick Start and then inside of make I'm just going to click run once and what this is now going to be doing is this is
+40:2540 minutes, 25 secondscurrently as the title suggests watching the actor run so as the actor runs as the memory gets spun up the free usage
+40:3240 minutes, 32 secondsgoes up alongside it we're now going to be sending a completed status update to
+40:3940 minutes, 39 secondsmake.com with all of this information so it's currently scraping I see that it's just about done and that
+40:4740 minutes, 47 secondsdata if you guys were very very astute here you'll have seen that we got this little check mark in the tab before we got the data in make so there's about a
+40:5540 minutes, 55 secondssecond delay or so but we have a status message along with a bunch of other data columns your ID actor ID user ID started at finish at blah blah blah we got the
+41:0241 minutes, 2 secondsstatus message say the scraping is finished you can view all scrape places lay down on a map here you can take some time to load for fully large data sets
+41:0941 minutes, 9 secondsthat's cool okay great so we've now determined that we can send data from appify to make well can we use make to get data from appify can we kind of go
+41:1741 minutes, 17 secondsin the other direction and that's actually sort of the the default way that appify likes you to communicate with its API let's go back to appify and what we need next is we need this get
+41:2641 minutes, 26 secondsdata set items module so I'm just going to drag that over and connect that and what we what we do is if you click on this you'll see it says data set ID this
+41:3541 minutes, 35 secondsis the ID of the data set that we just dumped the data to and in make.com this is just an empty field we basically need
+41:4141 minutes, 41 secondsto fill it with something okay so really what we're looking for is we're looking for this variable right over here it's called default data set ID you can see
+41:4941 minutes, 49 secondsthe last run the value is ZB 012 z t blah blah blah now the issue is if I just click on this if I just leave leave
+41:5741 minutes, 57 secondseverything else then click okay and then I run well now make.com is just waiting for the actor to finish running again so we don't actually want to do that what
+42:0442 minutes, 4 secondswe want to do is we just want to we just want to grab the default data set ID and then we just want to hard code it so the way that you do this is you head to
+42:1242 minutes, 12 secondsstorage and then there'll be this data set ID variable here zb0 I2 zto and then in our case we're just going to hardcode
+42:2042 minutes, 20 secondsthis directly in here so that every time we run this module it's just going to grab the data from the data set ID this is the difference between testing and like production ready flow and this in
+42:2842 minutes, 28 secondsour case we're just testing so I just want to grab the same data every time okay so now I'm going to click run once and let's see what happens what you'll see is we have the
+42:3642 minutes, 36 secondssearch string restaurant search page URL we have the title of the restaurant category name address neighborhood street blah blah blah we even
+42:4542 minutes, 45 secondshave uh yeah it looks like we have a ton of data on this honestly we even have stuff like
+42:5242 minutes, 52 secondsthe um Reserve table URL you can literally reserve a table at the restaurant if I scroll through here a
+43:0043 minuteslittle further you'll see that some of these have descriptions comfy diner with counter stools serving American eats from all day breakfast to sandwiches and steaks there's a lot of value here
+43:0843 minutes, 8 secondsbasically and this is just shuttling the data directly from appify into our make.com instance okay great so what's the next
+43:1643 minutes, 16 secondsstep well now that we have a bunch of data on this the question is like hypothetically if I wanted to whip out this cold email campaign there are a couple things I would need like I would
+43:2343 minutes, 23 secondsneed for for one I would need an email right so let's tackle that next in make.com it's pretty easy to get emails um as long as you have you know some
+43:3143 minutes, 31 secondsloose change uh very simple platform that I like using to get emails is one called any mail finder so you'd have to sign up to any mail finder for this but
+43:3943 minutes, 39 secondsbasically what you do is you pump in the domain name and then it goes and it Scrolls the internet and looks it trolls the internet and looks for an email address at this domain name and if it
+43:4843 minutes, 48 secondsfinds one then it returns one to you so I'm going to use the search for a company's emails module to show you guys how easy it is to get an email address
+43:5543 minutes, 55 secondsit's so straightforward unbelievable I'm click search by domain email verification filter I'm
+44:0244 minutes, 2 secondsjust going to use all found emails and then for domain I'm just going to type in the website
+44:1044 minutes, 10 secondshere now I don't want to return all 100 of these because I don't actually want to consume a 100 of my credit so I'm just going to set the limit to
+44:1744 minutes, 17 secondsfive and then I need to add a filter in between these two modules which is just going to be does the website exist so I'm going to go over here find
+44:2544 minutes, 25 secondswebsite and and then under this filter operator I'm going to say basic operators exists so now I'm checking to see does this website exist if so
+44:3544 minutes, 35 secondscontinue if not don't all right sweet now I have everything necessary for me to actually test this looks like I had uh some error
+44:4344 minutes, 43 secondswith authentication I imagine that's probably because I was using the wrong connection there my bad so now we're actually running this
+44:5144 minutes, 51 secondswe're actually going out we're finding email addresses or we're attempting to anyway this system can take however long um you know the number of domains that
+44:5944 minutes, 59 secondsyou're feeding into could take so in my case I'm feeding in three we'll see how long that this takes on the first run looks like it took like 5 seconds or
+45:0945 minutes, 9 secondsso looks like we are mostly receiving true results which is
+45:1845 minutes, 18 secondsnice and sorry I fed in five so it looks like out of the five there were four with websites it looks like one of them was a Facebook website so I don't think
+45:2645 minutes, 26 secondsthis is going to have the right email but that's cool and of the rest of these we actually found four four out of four so three out of four I should say three
+45:3445 minutes, 34 secondsout of three with websites um have results so we go to emails you'll see there's info at Lena tutoria
+45:4145 minutes, 41 seconds[Music]
+45:4245 minutes, 42 secondswonderful there's probably going to be a bunch of Facebook ones no anyway doesn't look like we got anything from the Facebook looks like we didn't get any oh
+45:5145 minutes, 51 secondsmy bad actually we didn't actually get these emails I'm not entirely sure why success was true for some of these but anyway it does look like we got one for
+45:5845 minutes, 58 secondslor.com which is sufficient for me to think that the system is working realistically in my experience you usually get somewhere between like 30 to
+46:0646 minutes, 6 seconds50% of the domains that you pump in there so we fed in uh four and we got one just sort of like luck of the draw I bet if you fed in 100 we'd probably get
+46:1446 minutes, 14 seconds50 or so but okay great why don't we do the next step to this once we find a website once we find um an email address if we have an email address why don't we
+46:2246 minutes, 22 secondsnow pump this into AI so I'm going to go GPT then what I want is create a completion right over
+46:3246 minutes, 32 secondshere this create a completion we'll just allow us to very quickly and easily um basically create a system that uses AI
+46:3946 minutes, 39 secondson the back end so you'll have to set up a connection now I've already set up my connection under select a method create a chat completion and under model I'm
+46:4646 minutes, 46 secondsjust going to use whatever I like GPT 40 now this is entirely up to your personal preference you need to play around these models a little bit to understand the limitations of each and so on and so
+46:5446 minutes, 54 secondsforth under messages my rule of thumb is always to create a new system message that says something like you are a helpful intelligent email assistant I
+47:0347 minutes, 3 secondsfind that this typically just makes it perform a tiny bit better and then next you just give it the actual prompt that you want this is the system prompt this is sort of how it identifies from here
+Chapter 16: Example: Job Application Automation
+47:1247 minutes, 12 secondson out you actually just say hey AI can you do the thing that I want in our case can you customize an email template based off of information about this
+47:2047 minutes, 20 secondswebsite so obviously we need that prompt now I've already written that prompt before so just for the purpose this video not to make make us watch me write
+47:2847 minutes, 28 secondsa big prompt all over again I'm just going to copy this from my previous run and let me explain it to you
+47:3747 minutes, 37 secondsnow uh let's go here paste this in your task is to customize a provided email template based on information about a
+47:4447 minutes, 44 secondsrestaurant here's your template hi I found you when looking for restaurant type in location I love thing about your restaurant we make AI powered order
+47:5347 minutes, 53 secondsManagement Systems specifically for restaurant type and I wanted to see if you we'd be interested in seeing what that might look like our system increases restaurant revenues by 10 to
+48:0148 minutes, 1 second50% and we just finished raising a $10 million series B round I'm 100% confident it's better than we already have would this be worth a call let me
+48:0948 minutes, 9 secondsknow and I'll set one up thanks Nick at the bottom it says return only the email in plain text so this a pretty good email it's not the best email it's
+48:1748 minutes, 17 secondspretty reasonable I mean I don't know I think it's probably like a seven out of 10 or so um let's just say checking and out
+48:2648 minutes, 26 secondsinstead of seeing what that might look like once we're done with this we just need to actually provide like the data so I'm going to go provided
+48:3448 minutes, 34 secondsdata and then I'm just going to feed in some stuff so category name
+48:4148 minutes, 41 secondslocation um not getting a description here but I'll just say description okay so now
+48:5048 minutes, 50 secondswe're feeding the description into AI is there anything else we could feed
+48:5748 minutes, 57 secondsin I don't think so that seems pretty relevant to me IDE like theoretically you can feed in whatever the hell you want right okay great and now what I'm going
+49:0649 minutes, 6 secondsto do is I'm going to make sure that emails basically has like there are
+49:1549 minutes, 15 secondsrecords inside of it so let me go array length is greater than zero so
+49:2449 minutes, 24 secondsif the emails array is greater than zero then continue and just because I already know what I'm doing here I'm going to go to
+49:3349 minutes, 33 secondsemail and I'm just going to go create a draft I'm actually going to create a draft of the emails that I'm generating the email I'm sending this to will be
+49:4049 minutes, 40 secondsthe email that we found here um sorry I need to change my connection settings again so let me just
+49:4849 minutes, 48 secondsmake sure this is with the right account I have so many accounts because I've done so many connections so many different clients and different people and different projects my own that it's
+49:5649 minutes, 56 secondsgotten a little Annoying to keep track of these days I think realistically what I should do is I should go back and delete all of them that aren't uh
+50:0550 minutes, 5 secondsrelevant so I'll say quick question will be my subject line the content will just be whatever the email body is that we just sent okay
+50:1250 minutes, 12 secondsgreat why don't we do this uh I don't know I want to I want to que up a couple so I'm I going to go eight I'm run once let's see what
+50:2150 minutes, 21 secondshappens looks like we are working our way through it
+50:3050 minutes, 30 secondslooks like we got a second email so we're now queuing up a second email and what I'm going to do here is I'm just going to go
+50:3850 minutes, 38 secondsback um to this and I'm just going to see what sort of email drafts I have set up
+50:4650 minutes, 46 secondshere awesome that's what I got for Tratoria 35 pretty cool hi if anyone looking for an Italian restaurant in Bayside New York I love your intimate
+50:5450 minutes, 54 secondsatmosphere in the delicious Woodfired pizzas we make AI powered order Management Systems specifically for Italian restaurants I want to see if you'd be interested in seeing what that might look like our system increases
+51:0351 minutes, 3 secondsReven our revenues to 10 to 50% we just finished raising a 10 million series beer on this must have been from a previous one
+51:1051 minutes, 10 secondsactually now I don't really like how it's putting the exact address here so I might have to tweak The Prompt a little bit maybe instead of um this we do the
+51:1851 minutes, 18 secondsneighborhood instead of the actual address that's probably going to be a little cleaner right why don't we do that so I'm just going to go back to my
+51:2651 minutes, 26 secondsprompt here and instead of me pumping in the actual whole address under location I'm going to
+51:3251 minutes, 32 seconds[Music]
+51:3351 minutes, 33 secondsreturn um we'll go in neighborhood that way it's I'm looking for restaurants in East Bronx just to be a little more
+51:4151 minutes, 41 secondsconversational uh but yeah that's that's about that that's system number one good to go and I don't think we had to spend more than 15 minutes maybe 10 minutes
+51:4851 minutes, 48 secondsreally from start to finish to get an actual like email customization system you can use to actually talk with real customers the only thing we have to do
+51:5651 minutes, 56 secondsis we have to the data set ID now so instead of us hardcoding it it's the actual data set ID brought from the watch actor runs module so just going to map that in here and then instead of
+52:0452 minutes, 4 secondsthat limit I might do like 100 or something at a time looks good to me okay so that's system number one let's make system number two
+52:1252 minutes, 12 secondsnow where instead of functioning off restaurant data what we're doing now is we're going off that indeed data so just to clarify the system is going to get
+52:2152 minutes, 21 secondsthe job listing it's then going to read through the description if it exists pump that into a AI have ai um tell us
+52:2852 minutes, 28 secondssome things about this job and then we're going to use AI to customize a resume template that I've pre-prepared for us so that it is more in tune with
+52:3752 minutes, 37 secondswhat the job requirements are like as I'm sure you guys can imagine this massively adds leverage if you are looking for a job because instead of you having to manually customize every
+52:4552 minutes, 45 secondsresume this just does it automatically based on the description which is pretty sweet a lot of people are doing this sort of thing right now although they're just copying and pasting it from chat
+52:5252 minutes, 52 secondsgbt back and forth if you have an appify scraping system just scraping and D jobs for you as I'm sure you guys can imagine this is much much more valuable I'm and
+53:0053 minutesmuch more scalable as well so first thing I'm going to do is I'm going to go back to our actors and then this time I'm going to go to indeed
+53:0753 minutes, 7 secondsscraper okay now in terms of the runs I've actually already ran a couple times you see this one cost me 8.5 cents got
+53:1453 minutes, 14 seconds70 results here uh I I only want a few items let's just do 10 and yeah let's just search
+53:2153 minutes, 21 secondsfor Automation in the United States um let's set this up in satam make.com as well though this is one this is our our
+53:2953 minutes, 29 secondsrestaurant scenario so let me just copy this over to a new scenario here and let's just call this jobl listing CV customizer or
+53:3753 minutes, 37 secondssomething job listing or resume customizer let's do that and then I'm going to take this and then we're going
+53:4653 minutes, 46 secondsdo the same thing we did before with appify so watch actor runs right over here but we have to create our own like
+53:5253 minutes, 52 secondsanother hook so this will be um indeed scraper I have to add sorry I can actually use the same connection I don't have to add
+54:0054 minutesnew connection here I just have to add one of the accounts that I was using for nickj Wells and then here I'm going to go uh indeed scraper and now this is
+54:0954 minutes, 9 secondsgoing to be watching the run of the indeed scraper for me right it's pretty sweet I think we already know what we need to do we need to get the data set items from
+54:1654 minutes, 16 secondsthis so I'm just going to feed in the data set ID same thing we did last time and I'm only going to return
+54:2454 minutes, 24 seconds10 and then after this let's just run this puppy and see what happens so I'm going to go back over to
+54:3154 minutes, 31 secondsAppo we have unsaved changes let's save them and let's actually start this run sty is going to be pumping in automation
+54:3954 minutes, 39 secondsinto indeed and it's going to be doing a bunch of magic hij Jinks behind the scenes uh to find listings then it's going to extract the HTML from the
+54:4654 minutes, 46 secondslistings and then from there we're going to have everything that we need which is pretty sweet so I'm pretty stoked about this um I'm just finding that we didn't
+54:5354 minutes, 53 secondsactually get anything yet odd this might be because I didn't provide a specific location for the search yeah I might need to provide a location why don't we
+55:0155 minutes, 1 seconddo Automation in San Francisco or something and then why don't we do 100 items that's probably better sorry Let's
+55:0855 minutes, 8 secondsdo let's do Seattle I think that's yeah you might need a location order to make this work in which case I uh I've taken it off so just use
+55:1755 minutes, 17 secondswhatever um parameters are necessary for your specific search you may need a location as I mentioned looks like it's now starting
+55:2555 minutes, 25 secondsthe crawler and it should show us um results here live while it's doing
+55:3355 minutes, 33 secondsthe scraping so let's just see what we got okay it's crawled two out of 21 Pages 18 out of 41 Pages cool so it's actually doing the crawling I don't actually
+55:4255 minutes, 42 secondsreally want any more results than this but whatever we'll just wait for it to finish obviously when it finishes we're going to be getting the result inside of
+55:4955 minutes, 49 secondsmake.com so I'm just going to be watching for that second that's done we've already hooked it up to the get data set items module so um because of this we'll just have access to all the
+55:5855 minutes, 58 secondsdata that we need we don't need to do anything else fancy and then from there we're going to need to find a resumé template now I've gotten a resume template looks like this pretty cool if
+56:0756 minutes, 7 secondsI do say so myself it's for an unidentified kangaroo I'm G to go like Peter Schmidt we go Peter atgmailcom
+56:1656 minutes, 16 secondsmaybe we'll do that and what we want to do is we basically want to take this resume template for this guy who looks like he's done some administrative assistant
+56:2556 minutes, 25 secondswork and we just want to customize it to the jobs that we get okay damn looks like this puppy's still running a lot of automation jobs in
+56:3356 minutes, 33 secondsSeattle I put 100 results in there so I think we're going to have to wait until we get to 100 unfortunately um because I did 100
+56:4256 minutes, 42 secondsresults here we're going to end up spending nearly 50 cents on this request so you know this is sort of like
+56:4956 minutes, 49 secondsan order of magnitude type thing if this allows you to apply to even a couple of jobs better than you would have
+56:5756 minutes, 57 secondsotherwise um oh did I say a thousand or did I say 100 hopefully I said 100 well anyway I guess we'll find out
+57:0557 minutes, 5 secondssooner or later um you know I'm sure you can imagine if you were down in your luck and looking for a job or something like that and somebody gave the ability to spend an additional 50 cents and then
+57:1457 minutes, 14 secondsfor 50 cents just have all of your automation all of your resume customization done automatically you probably would say yes right this is basically the sorts of economies of
+57:2257 minutes, 22 secondsscale that we're dealing with anyway we got the actor run completed and as you see we have ux researchers at Amazon
+57:2957 minutes, 29 secondsmaintenance mechanic at the state of Washington Department of Health Oracle delivery lead at Accenture right Seattle is a big Tech Hub so we obviously get a
+57:3757 minutes, 37 secondston of tech jobs the question is what do we do with all this stuff well um what I'm really interested in is this description key you see how this description key includes a bunch of
+57:4457 minutes, 44 secondsinformation about the job what I want to do is I want to take this whole description and I want to use it to customize a resume template the one that I was showing you guys earlier so how do
+57:5357 minutes, 53 secondswe actually do this well um you see how this is nicely formatted and there's like headings and stuff like that this isn't really going to work for us unfortunately uh the way that it is cuz
+58:0158 minutes, 1 secondwe we can't just generate and using AI nicely formatted text like this what we have to do instead is we have to convert this into markdown which is like a
+58:1058 minutes, 10 secondsthird uh it's sort of like a like an intermediate step um which is similar in nature formatting wise but we can't embed stuff like font and and stuff like
+58:1958 minutes, 19 secondsthat like we can here but I'm going to show you guys how to do it anyway we're going to take this resume example then I'm just going to pump this into a I
+58:2658 minutes, 26 secondsI'll say convert this to markdown I'm going to paste excuse
+58:3458 minutes, 34 secondsme I'm going to paste this in and click go and I'm just going to
+58:4258 minutes, 42 secondshave this write all this stuff using a markdown format for me which is just a format that AI tends to understand really well you see how it has these little number signs here this is just
+58:5058 minutes, 50 secondsgoing to allow us to take this data and use it to create like a Google doc just like this so that's what I'm going to do next um I'm going to click on this
+58:5858 minutes, 58 secondsmodule go open Ai and while my other open Ai call is running I'm going to create a completion thank you very much chat GPT
+59:0759 minutes, 7 secondsjust finished I'm going to copy this and what I'm going to do is I'm going to go GPT 40 and then I'm going to add a similar
+59:1759 minutes, 17 secondsmessage to last time just this time it'll say you are a helpful intelligent resume assistant then underneath here
+59:2759 minutes, 27 secondsI'll say resumé template right over here I'll say your task is to customize a resumé template
+59:3559 minutes, 35 secondsbased on information about a job only return the
+59:4859 minutes, 48 secondsresume take information from the description and use it to cater the language on the resumé
+59:5659 minutes, 56 secondsto said job don't make anything
+1:00:041 hour, 4 secondsup but rewrite sections as needed to make them more palatable to the hiring
+1:00:111 hour, 11 secondsmanager we're sending this to only return the customized resume cool now let's actually provide the data we'll go
+1:00:201 hour, 20 secondsdescription then I'll stick into the description and that should be pretty good yeah I think that is basically everything we're looking for I guess we
+1:00:271 hour, 27 secondshave the company name as well right eh most of the time that'll probably be included in the
+1:00:361 hour, 36 secondsdescription cool um now from this we need to make a Google doc so I'm just going to go create a
+1:00:461 hour, 46 secondsdocument I'm going to take the output of this I'm going to say resumé 4 uh company so resumé 4 Amazon web services
+1:00:551 hour, 55 secondsthe content I'm seeing here it needs to be an HTML some modules are like this I'm actually going to go in let me adjust this I'm going to go in and actually add an additional module in
+1:01:031 hour, 1 minute, 3 secondsbetween these two but I'll show you why in a second and then the content um okay the content is being
+1:01:111 hour, 1 minute, 11 secondsoutput of this uh AI module as markdown so we need to convert that markdown into HTML which is just the format that's
+1:01:181 hour, 1 minute, 18 secondsused in Google Docs so we have luckily in make a bunch of modules that allow us to do this quick conversion you can basically convert any file type or
+1:01:261 hour, 1 minute, 26 secondsformatting into another one uh this is a simple module called markdown to HTML so it's just going to take the input as markdown and then it's going to convert
+1:01:341 hour, 1 minute, 34 secondsit into HTML which I can then feed into the content field awesome we should have basically everything that we
+1:01:421 hour, 1 minute, 42 secondsneed now for testing purposes I'm going to unlink this I'm going to grab the default data set ID and then I'm just going to feed
+1:01:511 hour, 1 minute, 51 secondsit in here so we can actually run and sort of see what this looks like on real data let's just do two jobs to start and the only thing we need to make
+1:01:591 hour, 1 minute, 59 secondssure of is that there is a description so I'll say does the description exist if the description does exist proceed with the flow make a Google doc
+1:02:071 hour, 2 minutes, 7 secondsfor us okay looks like on our first job the description existed that's why we got this little one
+1:02:141 hour, 2 minutes, 14 secondsfilter looking pretty solid and looks like we are now ai generating now we're creating the document and looks like the
+1:02:221 hour, 2 minutes, 22 secondsdescription exists in the second one as well let's actually go in and see what this looks like
+1:02:291 hour, 2 minutes, 29 secondsREM resume for Amazon Web Services Inc you could see that we have now catered our resume basically entirely to
+1:02:381 hour, 2 minutes, 38 secondsthe job the questions on the job you can see we even specifically we specified that we're looking to leverage my strong
+1:02:451 hour, 2 minutes, 45 secondsorganizational communication skills to contribute to AWS Kumo's Innovative team environment right it adjusted the job um
+1:02:531 hour, 2 minutes, 53 secondsdetails it adjusted basically everything that we need basically order in order to make this
+1:03:001 hour, 3 minuteshappen I am looking here and I'm seeing that there might be some additional output from the AI we don't want this so
+1:03:071 hour, 3 minutes, 7 secondswe could adjust our prompt to make it so that it doesn't give us any output aside from the actual rume body itself obviously if it says this resume does X
+1:03:161 hour, 3 minutes, 16 secondsY and Z ah okay cool this looks pretty good to me
+1:03:231 hour, 3 minutes, 23 secondsyeah and now you know instead of uh previously I talked all about like our operations experience for Amazon AWS
+1:03:311 hour, 3 minutes, 31 secondsKumo now it's all about detail oriented professionalism with four years of administrative experience a strong background and managing task maintaining systems why because that's exactly what it asked for in the job
+1:03:401 hour, 3 minutes, 40 secondsdescription so hopefully those pretty cool and I think you guys can see the value here when we can combine appify to a third party no code platform drag and
+1:03:491 hour, 3 minutes, 49 secondsdrop a couple modules run and literally in less than 30 minutes have functioning systems that can drive a ton of Revenue I mean you can use the approach that I
+1:03:561 hour, 3 minutes, 56 secondsjust did to help you land 150 to $200,000 jobs and I think a lot of people have probably done this it's just not really being talked about too much
+1:04:041 hour, 4 minutes, 4 secondsum because uh you know it's being done intelligently it's being done subtly you're aren't just copying and pasting stuff from chat gbt anymore you're actually building out integrated flows
+1:04:131 hour, 4 minutes, 13 secondsthat allow you to manage your life these sorts of um more like agent enabled flows I want to say they're they're only going to grow more and more popular with
+1:04:211 hour, 4 minutes, 21 secondstime so the quicker you learn how this stuff works obviously more powerful your you're going to be um as we as we go
+1:04:291 hour, 4 minutes, 29 secondsinto you know like this AI enabled future but it's not all about make.com what I want to do next is show you how you can use appify with a variety of
+1:04:371 hour, 4 minutes, 37 secondsother platforms as well um let me jump into appify again one second here we'll jump into the console and let's go over
+1:04:461 hour, 4 minutes, 46 secondsto Integrations and then what we want to do is go to I don't know any one of these let's just go Google Maps extractor that seemed pretty
+1:04:531 hour, 4 minutes, 53 secondsgood um what you can do after you're done with this is you know how like make.com we had our own little flow here with HTTP requests and web
+1:05:011 hour, 5 minutes, 1 secondHooks and stuff like that well all that is really doing like all the all the add connection button that I was clicking before is really doing under the hood is
+1:05:091 hour, 5 minutes, 9 secondsjust adding a web hook using this modal diagram it's just sort of like a they just had like a little snippet of code setup that just does what I'm about to show you but you don't actually need to
+1:05:181 hour, 5 minutes, 18 secondshook it up to make.com like this is a make.com URL right what you can actually do is you can just hook this up to anything that you want so if you go add
+1:05:251 hour, 5 minutes, 25 secondsintegration you'll see there's actually a variety of different ones here and they have some suggested these images are broken which is why they're not showing up but you can you don't just
+1:05:331 hour, 5 minutes, 33 secondshave to do web Hooks and stuff you can actually send emails so you could send an email to my email when the actor is completed that's sweet you could upload
+1:05:411 hour, 5 minutes, 41 secondsthe result file to a Google Drive when the actor is completed you could create a new GitHub issue when the actor run fails you have a variety of these no code platforms right like make was one
+1:05:491 hour, 5 minutes, 49 secondsof them zappier is another one if you want to connect this is zappier you literally just click this button and it'll walk you through it you have some AI stuff with Vector databases and
+1:05:561 hour, 5 minutes, 56 secondswhatnot you have um an HTTP web hook I'm just going to do an HTTP web hook just because that's the simplest and easiest for us to understand but basically what
+1:06:041 hour, 6 minutes, 4 secondswe could do is we could set an event and we could say when the run is created succeeded fail timed out a board resurrected created succeeded fail timed out or aborted sorry the first half is
+1:06:131 hour, 6 minutes, 13 secondsthe run and the second half is the build um you know you can you can do something with this and so what I want to do in this case is I want to send it to a URL
+1:06:221 hour, 6 minutes, 22 secondslet's just do like web hook. site or something or maybe it's called Web hook site basically this is just a thirdparty tool
+1:06:301 hour, 6 minutes, 30 secondsthat allows you to get a web hook request and then just view it so I'm just going to grab this this is My URL I'm going to paste that in here I'm
+1:06:381 hour, 6 minutes, 38 secondsgoing to save and test and now what this is going to do is it's just going to wait for a request oh I think I'm doing a post request
+1:06:471 hour, 6 minutes, 47 secondsactually hold on a second I know if this is okay okay yeah it looks like it's okay and you see that we just sent the we just sent the the the request over
+1:06:541 hour, 6 minutes, 54 secondsand I guess appify f so they have a resource with a joke called Chuck Norris can watch it episode of 60 minutes and 22
+1:07:021 hour, 7 minutes, 2 secondsseconds oh man man these guys are great so that's such a dad joke that's exactly what I would do speaking of which this
+1:07:101 hour, 7 minutes, 10 secondswhole video has been light on dad jokes recently what the hell uh definitely not to form okay but anyway so we actually want to give this puppy a run so let's
+1:07:181 hour, 7 minutes, 18 secondsclick Start here and let's actually do this on like a sample of data I hope I didn't get like a 100 results anyway whatever
+1:07:261 hour, 7 minutes, 26 secondseven if we get 100 results it's fine so uh what we're doing now is we we basically just created a web hook in web hook. site same thing as the make web hook I'm just using this as an example
+1:07:341 hour, 7 minutes, 34 secondsto show you can connect this with any service you could pump this into a Zapp or you could pump this into NAD whatever the hell you want you can do um and then now we're just waiting basically for
+1:07:431 hour, 7 minutes, 43 secondsthis run to finish when this run finishes we're going to receive a little post request here with a bunch of data which is pretty sweet so looks like it
+1:07:511 hour, 7 minutes, 51 secondsjust did finish and it looks like it just sent it to that fourth web hook which is us um we're just going to wait for this UI to
+1:07:581 hour, 7 minutes, 58 secondsupdate we need some Jey music wonderful and here we have the HTTP request pretty simple right we got tons of data we
+1:08:071 hour, 8 minutes, 7 secondsactually looks like we got a bunch of data as well oh never mind they're just like advertising to us through the Json man
+1:08:151 hour, 8 minutes, 15 secondsthese guys crack me up yeah so um from here you know you can connect this to whatever the hell you want like you could make your na10 web hook you could do your zapier web hook you could
+1:08:231 hour, 8 minutes, 23 secondsconnect this to your own server and Heroku or I don't even know if heroki is still a thing am I showing my age here yeah no it's definitely still a thing um
+1:08:311 hour, 8 minutes, 31 secondsand then you won't just be beholden to the make.com app ifif flow that I showed you you could really just pull this data out and connect it with anything that you want all right next up I want to
+1:08:381 hour, 8 minutes, 38 secondscover how to build custom scrapers in appify a disclaimer here you don't need to be a programming professional in order to make this work uh what I'm
+1:08:461 hour, 8 minutes, 46 secondsgoing to show you how to do here is take maybe two hours worth of JavaScript knowledge and then combine that with chat PT to write a script that does
+1:08:551 hour, 8 minutes, 55 secondssomething thing and I'm not saying that everybody here will be able to do this obviously there's only so far you can get with chat GPT and other AI AIDS but
+1:09:041 hour, 9 minutes, 4 secondsI think you'll see that it's actually a lot easier to build a custom scraper for advanced purposes than you guys think as long as you combine it with some of the
+1:09:111 hour, 9 minutes, 11 secondsrationale and some of the logic that I showed you guys in the previous module on connecting with no code platforms so why would you want to build your own
+1:09:191 hour, 9 minutes, 19 secondscustom scraper well there are a couple reasons the first is you might just have some Advanced requirement or use case that isn't covered by the app ify store
+1:09:261 hour, 9 minutes, 26 secondsthe second is that maybe there's some web components on a website that you want to interact with for instance maybe instead of you just scraping a resource you actually want to do something you
+1:09:351 hour, 9 minutes, 35 secondswant to click a button you want to update a field this is venturing into a slightly different area of um web Technologies it's not scraping it's
+1:09:421 hour, 9 minutes, 42 secondsactually browser automation but it's still something that appify allows you to do there might be also a bunch of instances where other scrapers or prebuilt ones just don't work maybe
+1:09:511 hour, 9 minutes, 51 secondsthere's some very particular Edge case the website monitors your network connection activity it takes a look at your cookies and and you know boots you
+1:09:581 hour, 9 minutes, 58 secondsoff of it if you're not ver verified or validated and you just need to go a little bit deeper than otherwise what we're going to cover next is how to
+1:10:061 hour, 10 minutes, 6 secondsbuild a simple scraper that allows you to do these things using appify IDE IDE stands for integrated development environment basically it just means that
+1:10:131 hour, 10 minutes, 13 secondsinstead of you having to download a bunch of stuff on your own computer and then muck around with libraries and development configurations and whatnot you can actually just do it directly in
+1:10:211 hour, 10 minutes, 21 secondsthe cloud if anybody here has used repet it's quite similar in nature so all I'm going to do is put together a simple example using some very Elementary
+1:10:281 hour, 10 minutes, 28 secondsJavaScript that just lists website contents I'm going to use a template that appify provides you for this purpose and then do some modifications and I'm going to have chat gbt help us
+1:10:361 hour, 10 minutes, 36 secondsbuild this the idea being that I'll just show you an accessible way to build scrapers despite not having too much programming experience I do recommend that everybody here at least understand
+1:10:431 hour, 10 minutes, 43 secondswhat Json is Javascript object notation you know they take a couple of hours of code academy for JavaScript or node just makes everything that I talk about and
+1:10:511 hour, 10 minutes, 51 secondseverything else on the web scraping World a lot easier but I don't necessarily want to preclude people that don't have that from you know being able to get up and running so without further
+1:10:591 hour, 10 minutes, 59 secondsAdo let's actually jump right into it I'm going to head back over to appify itself you guys remember at the very beginning of this video I covered
+1:11:071 hour, 11 minutes, 7 secondsdevelopment well this is where you can actually go and create an actor so that's what I want to talk about next let's click on this create actor
+1:11:151 hour, 11 minutes, 15 secondsbutton going to see that you have a bunch of different options of how to create set actor you could start with a code template for instance you can also start completely custom or you can link
+1:11:241 hour, 11 minutes, 24 secondsa git Repository GitHub is just like a place where people put um scripts and then you can also push your code from the command line all this stuff sort of just puts the cart before the horse I'm
+1:11:321 hour, 11 minutes, 32 secondsjust going to try and get you guys up and running as simply as humanly possible so obviously that's apathy gool as well you could use JavaScript typescript or python we're going to be
+1:11:391 hour, 11 minutes, 39 secondsusing JavaScript in this case because it's just simplest typescript is just a little bit more involved than JavaScript they do a bunch of like uh strict typing
+1:11:481 hour, 11 minutes, 48 secondsand stuff we don't need to concern ourselves with any of that what we're going to be doing is we're just going to go start with JavaScript scrap SC single
+1:11:551 hour, 11 minutes, 55 secondspage with provided URL with axios which is a scraping or a web request library then extract data from Pages HTML with
+1:12:031 hour, 12 minutes, 3 secondsCheerio you'll also see that there's Crawley plus Cheerio these are different libraries Crawley plus Puppeteer Plus Chrome this is like uh sort of like the the grandpa stack or well maybe not
+1:12:111 hour, 12 minutes, 11 secondsgrandpa but the daddy stack where you can get out there and then actually like do browser automation clicking buttons and stuff but I'll leave that for you guys to check out on your own when you
+1:12:201 hour, 12 minutes, 20 secondsclick the button you'll see there's a bunch of JavaScript already inside of the page inside of your integrated development environment and you know there's a bunch
+1:12:291 hour, 12 minutes, 29 secondsmore information about what you do how it works so on and so forth and then there's even some guides on how to kind of dive a little bit deeper than I'm
+1:12:371 hour, 12 minutes, 37 secondsgoing to dive into um and actually build out you know more complicated libraries but the few things there are a few things for us of note so the first is
+1:12:461 hour, 12 minutes, 46 secondsthat we're importing this Library we're importing another one called Cheerio and we're reporting this like appify Library as well anytime you see an import
+1:12:541 hour, 12 minutes, 54 secondsstatement in javascri script just means that you're pulling data from from somewhere else and you bring it in your flow so uh we're basically importing these three libraries so just good to
+1:13:031 hour, 13 minutes, 3 secondskeep in mind we are then initializing our actor that's what this await actor.
+1:13:081 hour, 13 minutes, 8 secondsinit bracket does we're then defining the input so input equals get input the reason for this is because sometimes you
+1:13:161 hour, 13 minutes, 16 secondsprovide the actor input this is just sort of like a way to handle um the appify platform where you can actually just provide your own actor input
+1:13:241 hour, 13 minutes, 24 secondsthrough like a structure Ed data field thing in our case what we're doing is we're just making uh the input that's provided will just be a URL a single URL
+1:13:321 hour, 13 minutes, 32 secondsand then this is really the thing that matters we are getting the URL it's going to give us a bunch of page HTML and then we're just going to convert
+1:13:401 hour, 13 minutes, 40 secondsthat into um uh data that is parsible using a parsing Library called Cheerio okay so
+1:13:481 hour, 13 minutes, 48 secondsif that sounded like French te let's actually click use this template let me just show you how this works the simplest example possible so this looks pretty solid we now have
+1:13:561 hour, 13 minutes, 56 secondsthe code in our own integrated development environment it's pretty sweet I'm going to head over to input
+1:14:031 hour, 14 minutes, 3 secondsschema and just show you guys what this looks like we have um properties URL and then
+1:14:121 hour, 14 minutes, 12 secondswe have the URL that we're providing so I'm going to show you guys how to actually provide a URL to this and give it a quick example what we do first is
+1:14:191 hour, 14 minutes, 19 secondswe need to build this actor and once we're done we're going to go to this input tab with building an actor is is it's basically see how this um server used to
+1:14:281 hour, 14 minutes, 28 secondsjust bumped up to 4 gbt it's basically running this code in the cloud for us okay now we're going to go to input
+1:14:361 hour, 14 minutes, 36 secondsand you see here how there's now just some Fields where we just put our own data in well what I want to do is I want to scrap down own website left click. a right over here okay seems simple enough
+1:14:451 hour, 14 minutes, 45 secondsI'm just going to pump this in save start and let's just see what happens I think seeing what happens is probably a better and simpler way for us to scrape
+1:14:541 hour, 14 minutes, 54 secondsdata from the website then kind of building up the thing ahead of time okay so the output of this scraper
+1:15:011 hour, 15 minutes, 1 secondwas pretty straightforward right looks like it's logging a bunch of stuff extracted heading level H1 text this
+1:15:081 hour, 15 minutes, 8 secondsextracted heading H1 text this H1 this what this is basically doing to simplify it is it's just going through my website
+1:15:171 hour, 15 minutes, 17 secondsit's extracting all of the headings and then it's just listing what the level of the heading was H1 H2 H3 H4 H5 and then the text as well
+1:15:251 hour, 15 minutes, 25 secondsso that's pretty cool we actually already doing something with the scraper not bad you see the output here in a more structured format where we actually
+1:15:321 hour, 15 minutes, 32 secondsnow logged this to a data set right if I wanted I could go to storage grab this data set ID and then do a cool automation with make.com like I just did
+1:15:411 hour, 15 minutes, 41 secondsum so we're already using custom code which is sweet anyway the file that we want to manipulate is this main.js over
+1:15:481 hour, 15 minutes, 48 secondshere now I don't actually necessarily just want to do this um maybe instead I want to do something different you see here where it says
+1:15:561 hour, 15 minutes, 56 secondsheadings basically what we're doing if I scroll and zoom in a little bit hopefully you guys can still see
+1:16:031 hour, 16 minutes, 3 secondsthis uh basically what's happening is we're doing this H1 H2 H3 H4 H5 H6 um these are just the various things on the
+1:16:111 hour, 16 minutes, 11 secondspage that we're cycling through but there are a variety of things in HTML that you could cycle through for instance if I check out the code on this
+1:16:191 hour, 16 minutes, 19 secondswebsite this is an H1 right so that's one thing that we just saw in the app if I out but but there are other interesting Snippets of code that I want
+1:16:271 hour, 16 minutes, 27 secondsto know about for instance how about this P I like this P tag why don't I add P tags in there um maybe in addition I
+1:16:371 hour, 16 minutes, 37 secondswant let's see obviously we're going to have a ton of P tags maybe we'll have spans as well so maybe we want to add some additional tags to this so that it
+1:16:451 hour, 16 minutes, 45 secondsdoesn't just return um you know all of this maybe in addition we want to return p and we want to return
+1:16:521 hour, 16 minutes, 52 secondsspan then maybe instead of extracting extracted element sorry extracted heading we want to go extracted element and then let me just see if
+1:17:001 hour, 17 minutesthere's anything else we'd have to do maybe instead of headings we just want elements and then push data we'll
+1:17:091 hour, 17 minutes, 9 secondsjust do elements and then elements that looks pretty good to me so I'm just going to save this build it and start it and now instead of going through a list of headings it's actually going to go
+1:17:171 hour, 17 minutes, 17 secondsthrough just all of the elements that I listed six of which include headings but two of which are not actually pings which is pretty interesting so now we're
+1:17:251 hour, 17 minutes, 25 secondsrunning and as you see we're getting way more elements why well because this isn't now just returning the um headings
+1:17:321 hour, 17 minutes, 32 secondsit's also returning all of the paragraph tags as well now how cool would it be if we just took all of the text on this page now all of the things that we've
+1:17:391 hour, 17 minutes, 39 secondsjust returned and then we fed that into Ai and did something cool with it well I can actually show you how to do it right I'm just going to grab this data set ID and I'm going to go back to
+1:17:481 hour, 17 minutes, 48 secondsmake.com I'm just going to open up a new sort of flow here create a new scenario I'm going to go to appify get data set
+1:17:571 hour, 17 minutes, 57 secondsitems I'll just paste in the data set ID here then I'm going to return this now we already have the text that we were
+1:18:041 hour, 18 minutes, 4 secondslooking for before pretty cool huh now what we're going to do and this is um just something that's make.com specific
+1:18:111 hour, 18 minutes, 11 secondswe're going to aggregate all of this what I want is I just want a bunch of text
+1:18:191 hour, 18 minutes, 19 secondsbasically and then what I want after this is I just want to take all this text and I just want to join the
+1:18:251 hour, 18 minutes, 25 secondsresultant array with a space I'm going to run this the output
+1:18:331 hour, 18 minutes, 33 secondsof this oh sorry actually we have oh my bad there's a little text parameter we actually have to map this array and the
+1:18:401 hour, 18 minutes, 40 secondsvalue that I'm looking for is text then we have to join this with a space now if we run this you'll see that
+1:18:491 hour, 18 minutes, 49 secondswe now just have all of the text on this website basically and now let's say we want to feed this into Ai and just have
+1:18:551 hour, 18 minutes, 55 secondsai tell us something about this website we can pretty easily let's go gbd
+1:19:031 hour, 19 minutes, 3 seconds40 and let's just omit the system prompt for breev we'll just say
+1:19:111 hour, 19 minutes, 11 secondsextract a on line and paragraph description of this website return in
+1:19:211 hour, 19 minutes, 21 secondsJson use one line and Par paragraph As key names we going go show
+1:19:311 hour, 19 minutes, 31 secondsput down here response format Json object parse response then I'm just going to add all of said text on the
+1:19:391 hour, 19 minutes, 39 secondswebsite and let's see what it returns we've now
+1:19:461 hour, 19 minutes, 46 secondsessentially just built a simple system in less than 2 minutes or so that takes
+1:19:521 hour, 19 minutes, 52 secondsa custom scraper in appify it then outputs or in our case we converted a custom scrape where just outputed
+1:20:011 hour, 20 minutes, 1 secondheadings to one that outputed both span tags and um P tags as well we then took all of that data and then just
+1:20:101 hour, 20 minutes, 10 secondsconcatenated it together into one long string just to get all of the plain text on the page and then we fed that into AI to have it extract two things one was a
+1:20:181 hour, 20 minutes, 18 secondsoneline summary of what this website is maybe you need this for some database that you're creating when you're scraping a big list of websites another is a paragraph which might be a little
+1:20:261 hour, 20 minutes, 26 secondsbit more in depth maybe use it for some report or document that you're creating later um this took just a few minutes to put together obviously there was some
+1:20:341 hour, 20 minutes, 34 secondsannoying string manipulation that I had to do that most people probably wouldn't know how to do as quickly um but rest assured there are multiple ways to manipulate this and you can definitely
+1:20:421 hour, 20 minutes, 42 secondsuse chat gbt to assist you in the uh creation process now hypothetically what I'm going to do is I'm just going to go
+1:20:491 hour, 20 minutes, 49 secondsback to my code and then go to builds here sorry I'm going to go
+1:20:581 hour, 20 minutes, 58 secondsback to development go to back to my actor and then what I want to do is go back to code and now you know I just did this because of my knowledge of code but
+1:21:061 hour, 21 minutes, 6 secondslet's hypothetically say I want to convert this code so instead of just getting um I don't know maybe instead of
+1:21:141 hour, 21 minutes, 14 secondsjust getting the H1 tags we just get all the text on the page what I'm going to do is I'm just going to take this I'm going to feed this into chat GPT I have it on a MacBook which is why I can just
+1:21:231 hour, 21 minutes, 23 secondsclick a little hotkey and then spin it up but you can also just like paste it into the browser so this code currently gets all
+1:21:301 hour, 21 minutes, 30 secondsH1s h6s on the Page Plus p and span tags but I just
+1:21:371 hour, 21 minutes, 37 secondswant to get anything with text or H maybe instead of that uh why
+1:21:441 hour, 21 minutes, 44 secondsdon't we ask it to do something different this code currently gets all the H1s h6s on a Page Plus p and span
+1:21:511 hour, 21 minutes, 51 secondstags but I just want to get the meta description of the page instead convert this code into
+1:22:001 hour, 22 minutesone that pushes that gets the meta description this might be good for some
+1:22:071 hour, 22 minutes, 7 secondsSEO purpose okay I just ran this just going to drag this over
+1:22:181 hour, 22 minutes, 18 secondshere and let's see it's currently writing the code
+1:22:281 hour, 22 minutes, 28 secondswonderful wonderful um and now we have just a way to very quickly get the meta description
+1:22:341 hour, 22 minutes, 34 secondswe get the meta with the dollar sign instead attribute content what I'm going to do is just copy this over go back here I'm just going
+1:22:441 hour, 22 minutes, 44 secondsto paste this here then we'll just go meta description
+1:22:511 hour, 22 minutes, 51 secondssorry meta description then I'm going to build and start let's just see how this
+1:22:591 hour, 22 minutes, 59 secondsgoes just going to make sure that there was no erroneous value here looks pretty good to me I just copy and pasted some
+1:23:071 hour, 23 minutes, 7 secondspretty simple code so I don't necessarily think there's going to be any problem um instead we're just going to push the meta description oh the one problem might be that it's on Jason
+1:23:151 hour, 23 minutes, 15 secondswe're just pushing the meta description as is yes there might be a problem with that let's take a peek yeah it looks like it it was
+1:23:231 hour, 23 minutes, 23 secondsexpecting data to of type object but receive data of type string that makes sense uh okay let's oh actually let me show you
+1:23:321 hour, 23 minutes, 32 secondsguys what I would do in this case I would actually just copy all of this and then I'd go back to chaty BT and I'd say output needs to be an
+1:23:411 hour, 23 minutes, 41 secondsobject I just got this error I'd actually paste this whole thing in and I just have it fix it for
+1:23:501 hour, 23 minutes, 50 secondsme so it's going through this code now it's fixing it it and now it's saying okay paste this in instead so I'm going
+1:23:581 hour, 23 minutes, 58 secondsto go back to the code and then this section here the previously erroneous one I'm just going to repaste
+1:24:061 hour, 24 minutes, 6 secondsit and then I'm going to run it as an as an object instead of whatever the hell it was before which is I guess just a string so let's see if we could do a
+1:24:141 hour, 24 minutes, 14 secondslittle bit of debugging with chubbt okay looks like we're still for whatever
+1:24:221 hour, 24 minutes, 22 secondsreason um not getting the right data so I'm just going to pump that in one more
+1:24:371 hour, 24 minutes, 37 secondstime okay great now we're just going to give this a little copy then I'm going to go back
+1:24:461 hour, 24 minutes, 46 secondsto um the code section up here then paste this in
+1:25:011 hour, 25 minutes, 1 secondokay and then now we're not going to have a null entry which should work fine cool and we now wave the extracted
+1:25:111 hour, 25 minutes, 11 secondsmeta description U meta description on a website is uh if you guys are unfamiliar it's just like the snippet that you do that shows up on Google so this is the
+1:25:191 hour, 25 minutes, 19 secondsmeta description on the website this is the meta description on GitHub this is the meta description on
+1:25:271 hour, 25 minutes, 27 secondsYouTube meta description on Crawley so on and so on and so forth so yeah we've now just changed our scraper to deal with meta descriptions instead of just
+1:25:351 hour, 25 minutes, 35 secondsthe headings on the page obviously you can do whatever the hell you want um my recommendation to you if you don't know any code would just be to copy this whole thing into chat gbt and say hey
+1:25:431 hour, 25 minutes, 43 secondscurrently this is doing this but I wanted to do this instead could you help me out if it gives you an output that works fantastic if he gives you an
+1:25:501 hour, 25 minutes, 50 secondsoutput that doesn't work on the first run don't actually be dis dis incentivized don't actually just call it quits just paste the output error back
+1:25:581 hour, 25 minutes, 58 secondsinto chat GPT and just say hey I just got this error what do you think we should fix and just do that three or four times and if you can't finish it by I don't know your fifth round or
+1:26:071 hour, 26 minutes, 7 secondssomething like that you probably don't know enough about this to really be screwing around with it but you'll be surprised a lot of the time at least at the current level of Technology you can
+1:26:141 hour, 26 minutes, 14 secondstotally get away with this without actually knowing basically anything about code um then from this you can bridge that knowledge Gap and build systems that actually make tons of money
+1:26:241 hour, 26 minutes, 24 secondsso yeah that's how you build a custom scraper in appify as you see here you do all of the actual development operations the devop stuff just directly
+1:26:321 hour, 26 minutes, 32 secondson like on appify itself just in this little development tab you don't need to worry about you know mucking around with
+1:26:391 hour, 26 minutes, 39 secondsum complicated uh scripts or libraries or anything like that you don't need to download python onto your computer and muck around with the 20 different
+1:26:461 hour, 26 minutes, 46 secondsversions you can instead just do it all in appify and all the libraries are supported just cuts a massive learning curve down which is great
+1:26:571 hour, 26 minutes, 57 secondsall right now I want to talk a little bit about scheduling I want to talk about storage and I also want to talk a little bit about proxies so let me run you through some Advanced configuration
+Chapter 17: Advanced Scheduling
+1:27:051 hour, 27 minutes, 5 secondsand settings in appify just to walk you through some of the cooler additional features and these all well schedules are simple enough that I can cover it
+1:27:131 hour, 27 minutes, 13 secondsbut storage and proxies are such complex topics that they basically deserve their whole own videos so depending on how this video goes I may just record some
+1:27:211 hour, 27 minutes, 21 secondsfollow-up videos specifically on storage uh and proxies as well but first let's just cover schedules you saw how back
+1:27:281 hour, 27 minutes, 28 secondsthere um sorry under actors we had that Google Maps extractor right and it just ran queries looking for restaurants in New York USA 100 restaurants searched
+1:27:371 hour, 27 minutes, 37 secondsevery scrape well hypothetically what if I wanted to run this every week well we can actually do this really simply in
+1:27:431 hour, 27 minutes, 43 secondsappify we could say run this every week oh sorry and then my bad I was
+1:27:511 hour, 27 minutes, 51 secondsgoing to add this without any um uh any scrapers what you do is you select the time up here it'll tell you what time
+1:27:581 hour, 27 minutes, 58 secondsand what time zone my case I don't want that I want us mountain and then down here under actors your tasks what you want to do is you want to add an actor
+1:28:071 hour, 28 minutes, 7 secondsthe actor that you want to run is in our case the Google Maps extractor so basically you then have the choice to enter in your own Search terms and so we
+1:28:161 hour, 28 minutes, 16 secondscould say I want you to repeat the restaurant search term once a week and maybe from this you're just like looking to see whether or not any new restaurants have been added on gole
+1:28:241 hour, 28 minutes, 24 secondsGoogle Maps or something I'm sure you guys could see there lots of use cases when you save this then just go save and enable and now you have a schedule that's running now the value in
+1:28:321 hour, 28 minutes, 32 secondssomething like this let's just rename this to weekly restaurant scraper the value in doing something like this is you guys remember how
+1:28:401 hour, 28 minutes, 40 secondsearlier our restaurant cold email system would watch the actor runs right well now what we can do is we can actually just turn this on and basically once a
+1:28:491 hour, 28 minutes, 49 secondsweek whenever this thing runs it'll actually just go through this whole sequence create the drafts and and maybe send them out so maybe um as an intermediary we had some Google sheet
+1:28:571 hour, 28 minutes, 57 secondsstep where we check to see if any new entries have been made in this Google sheet and if the new entries have made then it continues if not then it doesn't I'm sure you guys can see but there's
+1:29:051 hour, 29 minutes, 5 secondsthere's a lot of value in doing scheduling and it's one thing that a lot of people don't really understand about abifi which is unfortunate next up I want to cover
+1:29:131 hour, 29 minutes, 13 secondsStorage storage is pretty intense as you see here we have a bunch of data set I use in the left hand side but I don't want you guys necessarily to be
+1:29:201 hour, 29 minutes, 20 secondsdiscouraged by this um basically every time that you run an actor or change the configuration of an actor and give it a
+1:29:261 hour, 29 minutes, 26 secondsrun we create a new data set ID um in in the storage Tab and so that's why we have you check out the created dates on
+1:29:341 hour, 29 minutes, 34 secondsthis basically this is I've been testing this for quite a while today as you can see so over the course of the last two and a half hours or so I've created um I
+1:29:441 hour, 29 minutes, 44 secondsguess 15 unique data sets if you give any one of these a click you'll actually be able to go in and see all of the historical data of that run which is
+1:29:531 hour, 29 minutes, 53 secondsnice so as you can see see this one is from our custom scraper has spans H1s PS H2S so on and so forth if we go back to maybe this one here you can see this has
+1:30:011 hour, 30 minutes, 1 seconda bunch of jobs from our indeed scraper go back all the way over here you can see this one has a bunch of restaurants tutoria 35 the guys that I sent that draft email to um and you know so on and
+1:30:101 hour, 30 minutes, 10 secondsso on and so forth the unfortunate thing here is that if you don't name a data set it'll be automatically deleted after 7 days so if you want this not to be
+1:30:191 hour, 30 minutes, 19 secondsdeleted what you have to do is you have to go up here and then rename it going say don't delete me please now
+1:30:281 hour, 30 minutes, 28 secondsthat we've done this renaming um this data will last substantially longer and we're also if you think about it going to be build for this because now this is
+1:30:351 hour, 30 minutes, 35 secondslike in apathy's database essentially I think uh actually previously it was being buildt for as well it's just that's why they delete it once a week
+1:30:431 hour, 30 minutes, 43 secondsbecause they don't want you to be buil for stuff that you're not really using but it's just a quick and easy way to like have access to this data for as long as you want which is nice so you
+1:30:511 hour, 30 minutes, 51 secondsknow if you have any runs that you know you're going to be doing testing on over and over and over again then just make sure to rename that specific record um and then you know appify W automatically
+1:30:591 hour, 30 minutes, 59 secondsdelete them but otherwise it's actually super valuable and a very easy way um to keep track of just all the data that you've generated same thing with the key value
+Chapter 18: Managing Storage
+1:31:071 hour, 31 minutes, 7 secondsstores you see that every time that we've run this um we basically created a key Value Store key in this case being
+1:31:151 hour, 31 minutes, 15 secondsinput and then um in this case uh the value was URL left click. a this is 31 bytes let's see if we could find
+1:31:221 hour, 31 minutes, 22 secondssomething bigger this one was 10.2 kiloby so this looks like it was automatically created when we ran the Google Maps extractor and the reason why
+1:31:301 hour, 31 minutes, 30 secondsis because it looks like there were a bunch of um in our case like export URLs that are D duplicated I think these are the
+1:31:391 hour, 31 minutes, 39 secondsIDS of the specific places in Google Maps so just the way that Google Maps stores this data I could be mistaken they store a bunch of like additional programming stuff like session pool
+1:31:481 hour, 31 minutes, 48 secondsstate I'm not really sure what this is to be honest but as you can see there's a wealth of data hidden in apify that the buil-in scrapers or Community
+1:31:551 hour, 31 minutes, 55 secondsscrapers um kind of track for you and there's a lot that you can do with it so keep an eye on that and then last but not least there's a request CU remember
+1:32:031 hour, 32 minutes, 3 secondshow earlier I said that crawlers tended to create these cues um where you know they would scan let's say a website and then it would look for all of the links
+1:32:121 hour, 32 minutes, 12 secondson the website then it would add that to something and then just go off of that that Quee basically to find the next link and the next link well that's basically what this puppy does um this
+1:32:211 hour, 32 minutes, 21 secondsis also created automatically by appify and not all all uh scrapers that you will use will have a request cue but just to show you guys a quick example of
+1:32:291 hour, 32 minutes, 29 secondsone that would if we go to the store here see it says website content crawler basically what happens with this
+1:32:371 hour, 32 minutes, 37 secondsis this will you enter some start URS a website to crawl and then it will find all of the additional links on that page and then crawl those to that's the
+1:32:451 hour, 32 minutes, 45 secondsdifference between a scraper and a crawler a scraper sort of just does one page at a time a crawler will actually crawl around using links to navigate now this one takes a lot of memory as you
+1:32:541 hour, 32 minutes, 54 secondscan see we just maxed out at8 and I imagine that's because it's more computationally intensive to open God knows how many new tabs but let's actually just watch and see what what it
+1:33:031 hour, 33 minutes, 3 secondsdoes I'm just going to open up the log here and it is queuing up links so it just went through that first link and it
+1:33:101 hour, 33 minutes, 10 secondsqueued up 22 new links on this link what it's really doing under the hood is it's finding every single URL here on all
+1:33:171 hour, 33 minutes, 17 secondsthese blue sections and then it is adding them to that que and you can see you know that it's um it's doing said in queing process
+1:33:251 hour, 33 minutes, 25 secondshere that's that's what crawlers do so um yeah that's more or less what's happening underneath the hood when we run this if I check the request queue
+1:33:341 hour, 33 minutes, 34 secondsnow you'll see that there's just a big cue of URLs that this is set to access but there's nothing really special about a request que request que is still just
+1:33:411 hour, 33 minutes, 41 secondslike a data set it's just a data set with specific columns like URL and and whatnot okay great so the tldr behind
+1:33:491 hour, 33 minutes, 49 secondsstorage obviously being just a place where you store the data if you don't want your records to be deleted after seven days and just make sure to name them and different actors will use
+1:33:571 hour, 33 minutes, 57 secondsdifferent types of stores but all sorts of storages are reasonably similar to one another um data sets are just like
+1:34:041 hour, 34 minutes, 4 secondsthe common place where data is dumped after any actor uh well most store actors are completed um request cues are
+1:34:131 hour, 34 minutes, 13 secondsspecific to crawlers they will create long cues of different URLs and cue them and then just go through them one by one and then key value Stores
+1:34:211 hour, 34 minutes, 21 secondsum typically store screenshots they store metadata surrounding the specific actor run like we saw earlier with that
+1:34:291 hour, 34 minutes, 29 seconds10.2 kilobyte thing um with the URL exports and IDs and whatnot um in reality you're probably mostly going to be using data sets and request cues last
+1:34:371 hour, 34 minutes, 37 secondsthing I wanted to chat about was proxies proxies are pretty straightforward they're basically just tunnels that you route requests through um you do this
+1:34:451 hour, 34 minutes, 45 secondsbecause you don't want your actor or whatever service that you're attempting to scrape data with to be blocked by the service that you are getting it from so
+1:34:541 hour, 34 minutes, 54 secondslike let's say you're attempting to get a bun of data from Google for instance well you can only really ping Google so many times so quickly before they start being like is this guy a real human
+Chapter 19: Using Proxies
+1:35:011 hour, 35 minutes, 1 secondbeing or is it a robot and generally speaking Services don't really like robots so proxy allow you to to just add an additional layer of subterfuge to
+1:35:111 hour, 35 minutes, 11 secondsyour scraping basically an additional layer of complexity and instead of your IP address being the same one that calls it every time instead of your IP address just being like the problem IP address
+1:35:191 hour, 35 minutes, 19 secondsthat is now blacklisted on all of these social media platforms um you can you can purchas temporary usage from a rotating network of different IP
+1:35:271 hour, 35 minutes, 27 secondsaddresses that help you escape this so yeah they have a they have a service called appify proxy that's divided into three sections there's data center
+1:35:351 hour, 35 minutes, 35 secondsresidential and then special data center just means that there are these big server warehouses with IP addresses that they are tunneling your requests through
+1:35:431 hour, 35 minutes, 43 secondsthese are typically the cheapest but they tend not to be the most secure the most reliable just because so many servers are now wising up to the data center proxies and they're saying huh I
+1:35:521 hour, 35 minutes, 52 secondsrecognize that IP address I think 50 people used that IP address yesterday hm we should block list it um residential IPS are sort of like the next level up
+1:36:001 hour, 36 minutesthey are same IP addresses used by people like you or me um I don't exactly know how IDE does this I don't know if they have some sort of like relationship
+1:36:091 hour, 36 minutes, 9 secondswith a bunch of locations to like rent out their IP addresses or or something like that but resident residential IPS
+1:36:171 hour, 36 minutes, 17 secondstend to be a lot more trusted by all of the major providers that you would want to scrape from so as a result they also tend to be a lot more expensive and then
+1:36:261 hour, 36 minutes, 26 secondsspecial proxies are just proxies that are like purpose-built for um handling requests to specific Services uh like Google search engine results page
+1:36:341 hour, 36 minutes, 34 secondsscraper the Google Ser scraper for instance in apify they they kind of made their own little IP address that's just like super fine-tuned and and you know
+1:36:431 hour, 36 minutes, 43 secondsdoes exactly what Google wants um in order to like minimize your rate limit and give you as high throughput or request volume as possible so you can see the usage over here just by clicking
+1:36:521 hour, 36 minutes, 52 secondson the type you see I use 22.4 megabytes today I did so without really knowing because a lot of appy actors use them U
+1:37:001 hour, 37 minutesbuilt in so you can see I accessed app ay.com 19 times through my data center proxies I downloaded 14 megabytes I
+1:37:081 hour, 37 minutes, 8 secondsaccessed Clarity dat IMS 11 times um I accessed intercom.io 24 times probably because if I just drag this over here see this little blue thing that's
+1:37:151 hour, 37 minutes, 15 secondsintercom so basically there's um every time you load a page so probably the the crawler that I just ran was doing this every time I loaded a page with with a
+1:37:231 hour, 37 minutes, 23 secondscrawler probably like sent a request over to intercom and I had to pay for it 175 kiloby not a lot mind you but yeah
+1:37:311 hour, 37 minutes, 31 secondsyou can check out the billing rate on this by going to billing and going down to proxy and then there should be some
+1:37:391 hour, 37 minutes, 39 secondsuh data on this on the subscription yeah so proxy serps $3 per 1,000 serps for the search engine results proxies which I believe is the special proxy that they
+1:37:481 hour, 37 minutes, 48 secondstalk about it's $10 per gigabyte for the residential and then I don't know what the pricing is for the data center maybe it's not even maybe maybe they don't
+1:37:561 hour, 37 minutes, 56 secondseven charge you for it anymore I don't know but you know as you can imagine $10 per gigabyte can really add up considering I've already used 22.4
+1:38:041 hour, 38 minutes, 4 secondsmegabytes and all I was doing was just some really simple tests you had systems that were running an actual volume like maybe 50x what I just did you would have already spent an additional $10 um just
+1:38:131 hour, 38 minutes, 13 secondson the proxy stuff which yeah as I mentioned can add up so be careful you can learn more about this proxy stuff if you want um by going over to this HTTP
+1:38:221 hour, 38 minutes, 22 secondssetting thing and then sorry I just go top right hand corner how to use U basically if you wanted to use a proxy in your your own appify actor not just
+Chapter 20: Integrations with Other Platforms
+1:38:301 hour, 38 minutes, 30 secondsone that's like automatically used uh you'd have to get this connection string here with a username a password host name and a port appify will actually
+1:38:391 hour, 38 minutes, 39 secondsautomatically provide you the host name the port and the username um the password is sort of like your API key to do the proxy request and you just have
+1:38:461 hour, 38 minutes, 46 secondsto add that to your actor when you make a request to a specific resource basically you need to you need to Tunnel the request through this the
+1:38:541 hour, 38 minutes, 54 secondsyou know you doing this is is beyond the scope of this video because it's very much more programming but feel free to just jump in into ay docs it's one of the reasons why they're so great which
+1:39:011 hour, 39 minutes, 1 secondI'll cover in a minute um and they they'll run you through how to do it you just need to add them to like your environment variables in the actor that you set up so yeah that's that on the
+1:39:101 hour, 39 minutes, 10 secondsscraping sorry on the scheduling storage and proxy side of things um why don't we cover one more thing which is using
+1:39:181 hour, 39 minutes, 18 secondsappify as a business model now I've talked a lot about how to use the outputs of appify a business model like in the restaurant scraper cold email
+1:39:271 hour, 39 minutes, 27 secondssystem and then the indeed Jo listing resume customization system which you know took me 30 minutes to set up there are many many cooler systems that you can do if you spend a little bit of time
+1:39:351 hour, 39 minutes, 35 secondsthinking about it but I want to I want to show you guys like a new business model um and it's basically a way where instead of you you know providing
+1:39:421 hour, 39 minutes, 42 secondsservices for people or whatever appify actually allows you to make money using their platform by putting together your own scrapers and then just charging
+1:39:491 hour, 39 minutes, 49 secondspeople per usage just like the scrapers that I was using a moment ago um as examples so you know logically if
+1:39:561 hour, 39 minutes, 56 secondsthere's an ampify store some people are going to be making money on it right you can absolutely put your own actors into the store and charge for it and people
+1:40:041 hour, 40 minutes, 4 secondsare making a lot of money with us and I'm going to find you some examples right now so let's just jump over to the app IFI store let's actually just get a feel for how much money people are
+1:40:121 hour, 40 minutes, 12 secondsmaking with this uh I'm just going to go view all and then pricing models like there are a couple different ones why don't I just do rental for now rental is the simplest
+1:40:201 hour, 40 minutes, 20 secondsone to extrapolate cost let's just do one that's not from appify let's do traffic generator okay so you see this one is 20
+1:40:291 hour, 40 minutes, 29 secondsbucks a month right well this one has 4,600 monthly users so just do the math on that this is making 92 Grand a month
+1:40:371 hour, 40 minutes, 37 secondsthis one scraper right here this is a pretty involved scraper not going to lie and it's maintained by this company epct TX but you can kind of like think about
+1:40:451 hour, 40 minutes, 45 secondsit like what this is is this is a distribution mechanism by which you can make a really cool scraper that scrapes some data source and delivers it in nice
+1:40:531 hour, 40 minutes, 53 secondsformat for people and then appify will allow you to build $20 a month times 4,600 users for that now not all this
+1:41:031 hour, 41 minutes, 3 secondsmoney is going to you appify takes a fee and um I think appify store
+1:41:101 hour, 41 minutes, 10 secondsfees I believe there's some cut or
+1:41:171 hour, 41 minutes, 17 secondssomething how much does apify take oh gez I don't
+1:41:301 hour, 41 minutes, 30 secondsentirely remember exactly how much money this was how to monetize an actor oh monetize
+1:41:371 hour, 41 minutes, 37 secondsyour code okay there we go uh
+1:41:431 hour, 41 minutes, 43 secondsso yeah it looks like there's cost around uh there used to be a flat percentage ah okay okay s there is a
+1:41:511 hour, 41 minutes, 51 secondsflat percentage still it's 20% so 80% of the total goes to you and then 20% of the total goes to appify so of the $92,000 that that guy's making um
+1:42:011 hour, 42 minutes, 1 secondthey're making 73,800 it's pretty sweet right so you can obviously make a lot more money than just this I mean just run through and find the same one that I
+1:42:091 hour, 42 minutes, 9 secondswas showing you guys a moment ago uh boy there are a lot of these we'll go back to the
+Chapter 21: Final Tips and Tricks
+1:42:171 hour, 42 minutes, 17 secondsstore and yeah so that one was 92,000 bucks um why don't we go back to pricing models check got some other rental ones you can see that appify as well charges
+1:42:251 hour, 42 minutes, 25 secondsyou for stuff like Facebook post scraper there's 1.4k monthly users 35 bucks a month they take 100% of it but I'm just interested in like non appify ones so
+1:42:331 hour, 42 minutes, 33 secondsmaintained by Community there we go gu this LinkedIn job scraper $29.99 so it's say 30 bucks a month and you how many people are using at 64 that's still making
+1:42:411 hour, 42 minutes, 41 secondsyou uh $188,000 so even with appify cuts Bey is printing I just type in Bey let's check
+1:42:501 hour, 42 minutes, 50 secondsthis out they're all rentals here so let's just add up the total amount of money that these graders are making 15 *
+1:42:571 hour, 42 minutes, 57 seconds4 so 60 bucks off that 18,000 bucks off that's just say 18 Grand uh let's say 19 Grand now 30 times
+1:43:061 hour, 43 minutes, 6 secondsthis is another 15,000 so 34,000 this is 25 * 80 2,000 36,000 this
+1:43:141 hour, 43 minutes, 14 secondsis 15 * 3,000 45 so 39 plus did I say 39 I think I said 39 anyway 39 Plus 45 is
+1:43:241 hour, 43 minutes, 24 secondswhat 74 no 84 I think is that 84,000 these guys are making basically
+1:43:321 hour, 43 minutes, 32 secondszero that's basically zero so Bey this one company is making $889,000 a month with this so anyway I'm not I mean I'm obviously interested in this I was
+1:43:391 hour, 43 minutes, 39 secondsinterested in this as a business model myself I'm not telling you you have to go and do this but I just wanted to run you guys through what it looks like if you if you wanted to you know try and monetize this um you can make a ton of
+1:43:481 hour, 43 minutes, 48 secondsmoney a lot of people have whole businesses that are built off of appify at this point which is pretty sweet um so
+1:43:561 hour, 43 minutes, 56 secondsyeah so anyway there are a variety of ways that you could share this actor oh my bad you want to go over here to publication on the right hand side here
+1:44:041 hour, 44 minutes, 4 secondsum they'll rate your actor based off of kind of whether or not you have all the fields filled out you got have like the title filled out ideally you should have like a profile pick and stuff they're
+1:44:121 hour, 44 minutes, 12 secondsjust trying to help you um you need to have a public account so you need to like add a bunch of information here underneath uh your profile with like
+1:44:191 hour, 44 minutes, 19 secondsyour name and your bio and stuff like that and then once you have moneti once you have your billing details and payment method set you can set up a monetization and then basically um you
+1:44:281 hour, 44 minutes, 28 secondscan tell people how much money they need to spend in order to do this like are you going to have people pay you on a monthly basis are you going to have people pay you on a per unit basis like we saw before are you going to have
+1:44:371 hour, 44 minutes, 37 secondspeople pay you on a platform usage basis there are a variety of different um you know monetization mechanisms um like the Google Maps scrapers and the indeed
+1:44:451 hour, 44 minutes, 45 secondsscrapers they all did this on a paper results right but there were a bunch that were also rental based so you kind of just need to figure out what works for you cost-wise
+1:44:531 hour, 44 minutes, 53 secondsum yeah you can either pay per usage you can either do rentals or you can do that uh pay per result thing nowadays I would say just anecdotally based off my
+1:45:011 hour, 45 minutes, 1 secondexperience using this a lot of people like paper results just because it's a lot more linearly scaling like in their heads they'll be like okay I'm scraping 10,000 leads today 10,000 leads means
+1:45:101 hour, 45 minutes, 10 secondsthat I'm going to spend I don't know $20 scraping it from uh indeed or maybe Google Maps and then I'm going to have to spend another $15 doing some
+1:45:181 hour, 45 minutes, 18 secondsenrichment and then I'm going to have to spend $15 in the email platform and in that way like the costs are easy for them to calculate you can probably also as a developer get away with charging a
+1:45:261 hour, 45 minutes, 26 secondslittle bit more money relative to a monthly rental pricing model but you know pricing sort of like beyond the purposes this um then you're going to
+1:45:341 hour, 45 minutes, 34 secondshave like a sample input and a sample output and the second that all that's done you have your monetization you can just publish this to the store and your actor will literally be
+1:45:431 hour, 45 minutes, 43 secondsseen just like just like all of these I mean you know yours is probably not going to be seen here under the most relevant tab yours will probably be seen
+1:45:501 hour, 45 minutes, 50 secondsunder here as the newest tab CU you'll have like one user but yeah you can very quickly and easily monetize this stuff and by the way also if you want
+1:45:581 hour, 45 minutes, 58 secondssomething really funny just head over to appify newest and then just scroll through them some of these are really really funny um you know like there's like joke generators Ron Swanson quotes
+1:46:071 hour, 46 minutes, 7 secondsscraper generator API there's there's a bunch of really cool here uh to be honest so I'm a big fan of their ecosystem I think appy is doing pretty
+1:46:141 hour, 46 minutes, 14 secondsgreat awesome so um that's yeah that's apify is a business model um next question and probably the most logical
+1:46:221 hour, 46 minutes, 22 secondslast question to have is K Nick I love everything you told me about so far You're great and I should definitely like And subscribe but uh where do I go for more
+1:46:301 hour, 46 minutes, 30 secondswhere do you go for more um appify gives you literally everything you need within the platform and no they're not paying me to say this but they give you literally everything you need within the
+1:46:381 hour, 46 minutes, 38 secondssaid platform in order to go out there and crush it my main reason why I love apify so much is just because of how
+1:46:451 hour, 46 minutes, 45 secondsincredibly well documented everything is like it is beyond well documented it's amazingly documented I cannot stop
+1:46:521 hour, 46 minutes, 52 secondsspeaking Praises about the the level and the quality of the documentation of this company it's insane I'll show you two
+1:46:591 hour, 46 minutes, 59 secondsthings the first will be a web scraping guide from Zero to Hero and then the next is going to be um just like a general walkthr um that gets you started
+1:47:081 hour, 47 minutes, 8 secondswith uh like basically everything you need to know but appify versus like a specific web scraping one so if you just go like appify Docs Google it you'll see
+1:47:171 hour, 47 minutes, 17 secondsthat they have some great documentation over here but we're really curious about is web scraping Academy they give you
+1:47:251 hour, 47 minutes, 25 secondsfree practical courses on web scraping and browser Automation and these courses are fantastic now what you want is if you're a total beginner you don't want any of the advanced web scraping ones
+1:47:341 hour, 47 minutes, 34 secondsdown here what you want is this web scraping for beginners course top to bottom which will teach you how to do everything you need in order to build a
+1:47:421 hour, 47 minutes, 42 secondscustom scraper just like I did a second ago with minimal coding knowledge you're going to learn all of the principles behind scraping protections um
+1:47:491 hour, 47 minutes, 49 secondsJavaScript versus typescript some web scrap ing for python versus node you're going to learn a couple of the number one libraries Puppeteer and playright
+1:47:571 hour, 47 minutes, 57 secondsyou're going to learn how to like click buttons on pages and do cool with them for browser automation basically if you just make it from start to finish to the end of this like web scraping for
+1:48:051 hour, 48 minutes, 5 secondsbeginner guide you will know more about web scraping than like 99% of web scrapers and that's for beginners these guys are crazy if you wanted to monetize
+1:48:141 hour, 48 minutes, 14 secondsappify and actually get out there and start making money with the platform as well this is one of the simplest and straightest line paths to do so because they will literally show you what you need to do in order to make money on
+1:48:221 hour, 48 minutes, 22 secondstheir plat platform why do they do this because they want you to win because when you win they win because they get paid after you're done with that check out the appify platform guide which
+1:48:311 hour, 48 minutes, 31 secondswalks you through everything you need to know essentially about like now you know how to do web scraping well how do you actually interact with apify how do you actually interact with like what what
+1:48:391 hour, 48 minutes, 39 secondswhat is inputs what are uh tasks and runs and how do you query them via you know programming and code from there you
+1:48:461 hour, 48 minutes, 46 secondscan learn how to do like some API scraping including I believe hidden API scraping although I don't know because I don't I made it to the end of this um
+1:48:541 hour, 48 minutes, 54 secondsyou can learn all about anti-scraping protections so you know we were just talking about different types of proxies a moment ago we can also learn about entirely different things like
+1:49:031 hour, 49 minutes, 3 secondsfingerprinting for instance and a variety of ways to overcome it um adding headers and authorization Snippets to various parts of the request that you
+1:49:111 hour, 49 minutes, 11 secondssend over and then down here you also have an expert scraping part so you need to basically be like a programmer in order to fully understand all the stuff
+1:49:201 hour, 49 minutes, 20 secondsbut if you get to the point where you can fully understand this stuff stuff then not only will you be the top 99% or the top 1% of web scrapers you'll be the top 1% of the 1% you'll basically be
+1:49:291 hour, 49 minutes, 29 secondslike one of the most dangerous people on planet Earth to be honest so yeah highly recommend you guys check out appify documentation I'll make sure to link them all down below um as I mentioned
+1:49:381 hour, 49 minutes, 38 secondslike they they're really they're not paying me to say all this stuff believe me uh I just really really like companies with good documentation and appify has by far the best documentation
+1:49:471 hour, 49 minutes, 47 secondsthat takes us to the end of the tutorial if you have any questions about anything that I mentioned feel free to drop them down below I hope you guys now see just how easy and simple it is to use a
+1:49:551 hour, 49 minutes, 55 secondsservice like appify to go and get real actionable data from websites that for the most part people thought were never scrapable um we built a couple of high
+1:50:051 hour, 50 minutes, 5 secondsRoi simple flows that enable us to automate things like applying to jobs and sending cold emails to restaurants you could take these same ideas and you
+1:50:131 hour, 50 minutes, 13 secondscould apply them to any sort of data on any sort of platform to do basically anything really appreciate your time I'd
+1:50:211 hour, 50 minutes, 21 secondslove it if you guys did me a solid and liked subscribed and commented on my videos for engagement purposes I take most of my requests from viewers at this
+1:50:301 hour, 50 minutes, 30 secondspoint so if you have anything in particular that you want me to talk about maybe something I didn't talk about related to appify or just web scraping more generally just leave a comment down below and I'll add it to my
+1:50:371 hour, 50 minutes, 37 secondsqueue and yeah I will see youall in the next one thanks for your time cheers
+
+Sync to video time
